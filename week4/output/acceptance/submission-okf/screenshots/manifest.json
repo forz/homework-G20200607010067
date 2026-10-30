@@ -1,0 +1,44 @@
+{
+  "captured_at": "2026-10-29T09:55:51.595Z",
+  "method": "Playwright Chromium element screenshots",
+  "provenance": "Actual rendering of retained execution receipts; not terminal screenshots",
+  "report": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/submission-okf/report.html",
+  "captures": [
+    {
+      "panel": "memory-write",
+      "file": "screenshots/01-memory-write.png",
+      "width": 1260,
+      "height": 2805
+    },
+    {
+      "panel": "memory-read",
+      "file": "screenshots/02-memory-read.png",
+      "width": 1260,
+      "height": 2754
+    },
+    {
+      "panel": "memory-update",
+      "file": "screenshots/03-memory-update.png",
+      "width": 1260,
+      "height": 2746
+    },
+    {
+      "panel": "rag-build",
+      "file": "screenshots/04-rag-build.png",
+      "width": 1260,
+      "height": 1085
+    },
+    {
+      "panel": "rag-query",
+      "file": "screenshots/05-rag-query.png",
+      "width": 1260,
+      "height": 2959
+    },
+    {
+      "panel": "rag-update",
+      "file": "screenshots/06-rag-update.png",
+      "width": 1260,
+      "height": 1616
+    }
+  ]
+}

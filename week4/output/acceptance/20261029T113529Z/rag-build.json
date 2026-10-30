@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "generation": "db4d6570e37d4fee967e7758318a4a2a",
+  "project_root": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/rag-project",
+  "sources": {
+    "docs/architecture.md": "cf75e8201c2d31839f55958f5a3b003b0ea2257ef73b22cc569e571f3636a760",
+    "docs/faq.md": "13a981ef3a76fa2eb29a21a5f1467af0b0988935f3e3116a443c740dc7e4a12a",
+    "docs/logout.md": "1bbe0d55172236664144e68a64aeef52cf8996c28dfa37ff96ec9599c79fbc26",
+    "docs/scope.md": "0244b1ebe86920d73f2c3012b983dc64292005f6f8f93b3066b5d68101664188",
+    "docs/session-rules.md": "13317bf3f908b09dec677bc28a403e577efb47c3531d1e3fedec41c4b3b95781",
+    "docs/testing.md": "66e7abad158c2bf6550ca6afde08cd04f5c235b1da8db85a8501865ed4e5e533",
+    "app/config.py": "a13fb02a2e797ca0182f3ca9d08f1d6676bf92c5a0bb7560a48442aeaf6ae3e3",
+    "app/session.py": "088a15818cae21b4a54e040afabbebef1122d2e82bac8d4ead7d520e085626ad"
+  },
+  "node_count": 17,
+  "node_ids": [
+    "094c16235bdb1a89e686090b52fd5c278ceb4f38f5ac3d4f4f7014601a04272f",
+    "28ab502e53efe4174bd4796e157f73379b2c71bf024052da4390012bb31a0bec",
+    "44be665058d1ca366fd72ae55f5e1f117d469329620c84ab87b5e28a856bbf92",
+    "542fbc32bee6db0385852ee452b0ec8d72e8110e8ae7309cac5a65f2ec602afb",
+    "5d8b79488958319bbc454a07e71f726d9e24e1328397b90b441cdeb86121808c",
+    "60493f8a4c9597878926d2c2187ec74a906ec7a1c80829dc380155993af5af01",
+    "62c1bf361963b6deede28318ac91c2d7b65aaae6697034acb212ad5df56133c1",
+    "6dc42ee98950a867ff75904dc611e355acfe6c196a9ddf84581353311c857d39",
+    "823d4cca1a5edcd4d7ea6d850c74714306d69f8f58da82b3e7b38354da957396",
+    "898b01d35c96dcb1236f2312b6cb32e93afe9c4ccdd3a0d1fc1768b902cad18e",
+    "8b7872d3a369215e66fb81e23aa00697c74da6311ec7f6b6b70ecd79b0b65855",
+    "a4b82a41fee274efaa7bfd94b7fbd0a95d098187d7ec8b692145c7ea9f76ab5b",
+    "adfe44ff8027b68ab5d5b48dcc9968074bd40277368e9cead84766c6cccf0378",
+    "c0e98bbd90ba522afe489469482fecef67e19a564b0855757babefcd9406112a",
+    "c9918d9f7faba2542d40b1fd0f1693f00f8058f2754b6ba05a252d7c5e455685",
+    "db98d034a247a768cc242af42b4908e310edc582423490a37525056e7cce934e",
+    "fda02a4e4c91e3db481f22cd588a969c84a97aa15abb4f056be63650ec688eac"
+  ],
+  "embedding": {
+    "provider": "fastembed-onnx",
+    "model": "BAAI/bge-small-zh-v1.5",
+    "real_embedding": true,
+    "implementation": "fastembed-0.9.1-passage-query",
+    "model_files_sha256": "a003ee8a6ac75d428aac9a5803702f13d8ae04923438df3feedb121d568cb33d"
+  },
+  "dimension": 512,
+  "removed_node_ids": [],
+  "previous_generation": null,
+  "embedding_metrics": {
+    "calls": 2,
+    "texts": 17,
+    "seconds": 0.3295,
+    "api_tokens": null
+  },
+  "build_seconds": 0.6305,
+  "artifacts": {
+    "bm25.json": "a6279c4df91d233672c80abaefa2a2288b59b135d53012ffb4430211087b0604",
+    "nodes.json": "c08929c30ca9ba28981a951daa14a0af909456e13c4e55564786bbc2b55d0fbc",
+    "vector/image__vector_store.json": "d17ed74c1649a438e518a8dc56a7772913dfe1ea7a7605bce069c63872431455",
+    "vector/graph_store.json": "8e0a77744010862225c69da83c585f4f8a42fd551b044ce530dbb1eb6e16742c",
+    "vector/index_store.json": "6d85dc309d0c8e29bb8d0d9d36a9845959be284e2e165fa1dc132b560569db91",
+    "vector/docstore.json": "7978b09d63d2d652a04189701f710239bf6a7c78e6d34328810d7cfdea4d6a78",
+    "vector/default__vector_store.json": "46b1f1261d155cd27978c4b1dd20ea4bb34752a0d7790259628c31ab33936a56"
+  },
+  "index_path": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/rag-index/generations/db4d6570e37d4fee967e7758318a4a2a",
+  "sample": {
+    "id_": "fda02a4e4c91e3db481f22cd588a969c84a97aa15abb4f056be63650ec688eac",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/architecture.md",
+      "heading": "示例架构与来源",
+      "start_line": 1,
+      "end_line": 9,
+      "source_sha256": "cf75e8201c2d31839f55958f5a3b003b0ea2257ef73b22cc569e571f3636a760",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "# 示例架构与来源\n\n`login_demo` 包含两个独立教学部分。\n\nTypeScript HTTP 示例由 `src/server.ts` 启动，通过 `src/app.ts` 挂载路由；`src/routes/login.ts` 调用 `src/services/auth-service.ts`；后者通过 `src/repositories/user-repository.ts` 访问 `src/db/database.ts` 中的内存表。登录后的 profile 路由通过 `src/middleware/auth-middleware.ts` 处理身份解析。\n\nPython 会话示例位于 `app/`。`app/config.py` 定义会话有效期；`app/session.py` 定义创建、有效性判断和退出行为；`tests/test_session.py` 验证其边界。\n\n这两个部分没有运行时调用关系。课程 RAG 可以检索它们，但回答需要区分适用范围，并引用当前文件。项目文档用于解释业务规则，代码用于确认实现，测试用于证明边界行为。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  "ok": true
+}

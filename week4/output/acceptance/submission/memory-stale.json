@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "project_id": "626851423a2a320eef040468",
+  "saved_path": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/submission/memory-store/626851423a2a320eef040468/session-tests.json",
+  "record": {
+    "schema_version": 1,
+    "id": "session-tests",
+    "project_id": "626851423a2a320eef040468",
+    "project_root": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/submission/memory-project",
+    "kind": "fact",
+    "title": "会话测试入口 session test entry",
+    "content": "会话测试入口：tests/test_session.py。\n运行命令：python -m pytest tests/test_session.py -q。\n本次命令已实际执行并返回 0；来源、时间和文件哈希见记录。\n后续会话须先校验当前文件与哈希；入口或源码变化后重新执行并更新本记录。",
+    "sources": [
+      {
+        "path": "app/config.py",
+        "sha256": "a13fb02a2e797ca0182f3ca9d08f1d6676bf92c5a0bb7560a48442aeaf6ae3e3",
+        "checked_at": "2026-10-29T08:18:14.954424+00:00"
+      },
+      {
+        "path": "app/session.py",
+        "sha256": "088a15818cae21b4a54e040afabbebef1122d2e82bac8d4ead7d520e085626ad",
+        "checked_at": "2026-10-29T08:18:14.955585+00:00"
+      },
+      {
+        "path": "docs/testing.md",
+        "sha256": "66e7abad158c2bf6550ca6afde08cd04f5c235b1da8db85a8501865ed4e5e533",
+        "checked_at": "2026-10-29T08:18:14.955721+00:00"
+      },
+      {
+        "path": "tests/test_session.py",
+        "sha256": "c87d720b4900f7831e8b1497481e37b08e9aa58803473ed21a6ef8011d073b39",
+        "checked_at": "2026-10-29T08:18:14.955849+00:00"
+      }
+    ],
+    "version": 1,
+    "created_at": "2026-10-29T08:18:15.067167+00:00",
+    "updated_at": "2026-10-29T08:18:15.067167+00:00",
+    "execution": {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/test_session.py",
+        "-q"
+      ],
+      "executed_argv": [
+        "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/.venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_session.py",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "python_executable": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/.venv/bin/python",
+      "started_at": "2026-10-29T08:18:14.955940+00:00",
+      "finished_at": "2026-10-29T08:18:15.066403+00:00",
+      "duration_seconds": 0.11,
+      "returncode": 0,
+      "counts": {
+        "passed": 15
+      },
+      "stdout_sha256": "1aa0e6caf9f33dae52c8c56058df9666e2b8795ea6b3a4f00624fbb9ddb06445",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verification_scope": "Only this documented test command against captured sources"
+    },
+    "assertion_status": "test_execution_verified"
+  },
+  "verification": {
+    "sources_current": false,
+    "status": "stale",
+    "checked_at": "2026-10-29T08:18:27.038656+00:00",
+    "sources": [
+      {
+        "path": "app/config.py",
+        "exists": true,
+        "expected_sha256": "a13fb02a2e797ca0182f3ca9d08f1d6676bf92c5a0bb7560a48442aeaf6ae3e3",
+        "actual_sha256": "a13fb02a2e797ca0182f3ca9d08f1d6676bf92c5a0bb7560a48442aeaf6ae3e3",
+        "matches": true
+      },
+      {
+        "path": "app/session.py",
+        "exists": true,
+        "expected_sha256": "088a15818cae21b4a54e040afabbebef1122d2e82bac8d4ead7d520e085626ad",
+        "actual_sha256": "088a15818cae21b4a54e040afabbebef1122d2e82bac8d4ead7d520e085626ad",
+        "matches": true
+      },
+      {
+        "path": "docs/testing.md",
+        "exists": true,
+        "expected_sha256": "66e7abad158c2bf6550ca6afde08cd04f5c235b1da8db85a8501865ed4e5e533",
+        "actual_sha256": "7f6b78f078e7e7e1b15bab1b4d4dc46d784dcf222a7fa8965b5f4f736bbed233",
+        "matches": false
+      },
+      {
+        "path": "tests/test_session.py",
+        "exists": false,
+        "expected_sha256": "c87d720b4900f7831e8b1497481e37b08e9aa58803473ed21a6ef8011d073b39",
+        "actual_sha256": null,
+        "matches": false
+      }
+    ],
+    "meaning": "Hash checks establish source freshness, not truth of arbitrary assertions."
+  }
+}

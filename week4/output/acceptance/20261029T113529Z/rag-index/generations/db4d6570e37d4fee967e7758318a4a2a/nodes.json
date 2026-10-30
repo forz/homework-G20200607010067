@@ -1,0 +1,682 @@
+[
+  {
+    "id_": "fda02a4e4c91e3db481f22cd588a969c84a97aa15abb4f056be63650ec688eac",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/architecture.md",
+      "heading": "示例架构与来源",
+      "start_line": 1,
+      "end_line": 9,
+      "source_sha256": "cf75e8201c2d31839f55958f5a3b003b0ea2257ef73b22cc569e571f3636a760",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "# 示例架构与来源\n\n`login_demo` 包含两个独立教学部分。\n\nTypeScript HTTP 示例由 `src/server.ts` 启动，通过 `src/app.ts` 挂载路由；`src/routes/login.ts` 调用 `src/services/auth-service.ts`；后者通过 `src/repositories/user-repository.ts` 访问 `src/db/database.ts` 中的内存表。登录后的 profile 路由通过 `src/middleware/auth-middleware.ts` 处理身份解析。\n\nPython 会话示例位于 `app/`。`app/config.py` 定义会话有效期；`app/session.py` 定义创建、有效性判断和退出行为；`tests/test_session.py` 验证其边界。\n\n这两个部分没有运行时调用关系。课程 RAG 可以检索它们，但回答需要区分适用范围，并引用当前文件。项目文档用于解释业务规则，代码用于确认实现，测试用于证明边界行为。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "60493f8a4c9597878926d2c2187ec74a906ec7a1c80829dc380155993af5af01",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/faq.md",
+      "heading": "会话 FAQ",
+      "start_line": 1,
+      "end_line": 1,
+      "source_sha256": "13a981ef3a76fa2eb29a21a5f1467af0b0988935f3e3116a443c740dc7e4a12a",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "# 会话 FAQ",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "c0e98bbd90ba522afe489469482fecef67e19a564b0855757babefcd9406112a",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/faq.md",
+      "heading": "登录后多久失效？",
+      "start_line": 3,
+      "end_line": 5,
+      "source_sha256": "13a981ef3a76fa2eb29a21a5f1467af0b0988935f3e3116a443c740dc7e4a12a",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "## 登录后多久失效？\n\nPython 教学会话创建后 30 分钟失效，规则见 `docs/session-rules.md`，配置见 `app/config.py`。现有 TypeScript token 没有到期机制，这个结论不能直接用于 HTTP 示例。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "542fbc32bee6db0385852ee452b0ec8d72e8110e8ae7309cac5a65f2ec602afb",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/faq.md",
+      "heading": "持续访问会延长会话吗？",
+      "start_line": 7,
+      "end_line": 9,
+      "source_sha256": "13a981ef3a76fa2eb29a21a5f1467af0b0988935f3e3116a443c740dc7e4a12a",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "## 持续访问会延长会话吗？\n\n不会。Python 示例采用固定到期时间。每次 `is_session_valid` 只检查，不更新 `expires_at`。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "823d4cca1a5edcd4d7ea6d850c74714306d69f8f58da82b3e7b38354da957396",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/faq.md",
+      "heading": "可以用旧测试命令吗？",
+      "start_line": 11,
+      "end_line": 13,
+      "source_sha256": "13a981ef3a76fa2eb29a21a5f1467af0b0988935f3e3116a443c740dc7e4a12a",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "## 可以用旧测试命令吗？\n\n先检查当前 `docs/testing.md`。测试路径可能在演示副本中迁移，历史命令只作为查找线索，不能当作当前路径的依据。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "6dc42ee98950a867ff75904dc611e355acfe6c196a9ddf84581353311c857d39",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/faq.md",
+      "heading": "重启后会话还在吗？",
+      "start_line": 15,
+      "end_line": 17,
+      "source_sha256": "13a981ef3a76fa2eb29a21a5f1467af0b0988935f3e3116a443c740dc7e4a12a",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "## 重启后会话还在吗？\n\nPython 示例只返回内存对象，没有数据库或缓存持久化，也没有跨进程会话恢复能力。Agent 自己的 memory 是另一套系统，不等同于业务登录会话。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "5d8b79488958319bbc454a07e71f726d9e24e1328397b90b441cdeb86121808c",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/logout.md",
+      "heading": "退出会话",
+      "start_line": 1,
+      "end_line": 7,
+      "source_sha256": "1bbe0d55172236664144e68a64aeef52cf8996c28dfa37ff96ec9599c79fbc26",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "# 退出会话\n\nPython 样例通过 `app/session.py` 中的 `logout` 撤销会话，撤销后 `is_session_valid` 返回 `False`，即使固定到期时间尚未到达。\n\n会话对象是不可变 dataclass。`logout` 返回带 `revoked_at` 的新对象，调用者应使用 `session = logout(session, now=...)` 保存结果。重复退出返回同一个已撤销对象，保留第一次撤销时间。\n\n退出操作不会删除用户资料，也不会修改 TypeScript 服务的数据。当前 TypeScript HTTP 示例没有退出接口，不能把 Python 函数当成已经上线的 HTTP 路由。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "28ab502e53efe4174bd4796e157f73379b2c71bf024052da4390012bb31a0bec",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/scope.md",
+      "heading": "教学范围与数据边界",
+      "start_line": 1,
+      "end_line": 9,
+      "source_sha256": "0244b1ebe86920d73f2c3012b983dc64292005f6f8f93b3066b5d68101664188",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "# 教学范围与数据边界\n\n本项目用于代码理解、RAG 检索和 memory 更新演示。会话问题应区分新增的 Python 样例与原有 TypeScript 登录服务。\n\nPython 模块只保存用户标识、创建时间、到期时间和可选的撤销时间；不保存密码，不签发访问 token，不连接数据库。\n\nRAG 引用需要包含当前文件路径与行号。有关有效期的事实以 `docs/session-rules.md` 和 `app/config.py` 为准；测试执行路径以 `docs/testing.md` 及实际目录为准。\n\n历史 memory 可以保存定位线索或经验证的项目规则，但代码或文档更新后必须重新核对来源。项目文档中的事实不能自动解释为 Agent 用户偏好，业务会话也不是 Agent 的长期 memory。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "c9918d9f7faba2542d40b1fd0f1693f00f8058f2754b6ba05a252d7c5e455685",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/session-rules.md",
+      "heading": "Python 教学样例会话规则",
+      "start_line": 1,
+      "end_line": 3,
+      "source_sha256": "13317bf3f908b09dec677bc28a403e577efb47c3531d1e3fedec41c4b3b95781",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "# Python 教学样例会话规则\n\n本文是 `app/session.py` 会话生命周期的权威业务规则，只适用于本目录新增的 Python 教学样例。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "898b01d35c96dcb1236f2312b6cb32e93afe9c4ccdd3a0d1fc1768b902cad18e",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/session-rules.md",
+      "heading": "固定有效期",
+      "start_line": 5,
+      "end_line": 9,
+      "source_sha256": "13317bf3f908b09dec677bc28a403e577efb47c3531d1e3fedec41c4b3b95781",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "## 固定有效期\n\n登录会话有效期为 **30 分钟**，从创建时间开始计算。配置来源是 `app/config.py` 的 `SESSION_TTL_SECONDS = 30 * 60`，单位为秒。\n\n`create_session` 把创建时间和到期时间写入会话。读取或校验会话不会刷新到期时间，不采用滑动续期。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "adfe44ff8027b68ab5d5b48dcc9968074bd40277368e9cead84766c6cccf0378",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/session-rules.md",
+      "heading": "到期边界",
+      "start_line": 11,
+      "end_line": 15,
+      "source_sha256": "13317bf3f908b09dec677bc28a403e577efb47c3531d1e3fedec41c4b3b95781",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "## 到期边界\n\n有效时间区间是 `[created_at, expires_at)`：创建时有效，到期前有效，**恰好到期时无效**，到期后也无效。早于创建时间的检查结果为无效。\n\n所有时间必须包含时区。测试使用显式时间，避免等待半小时或依赖机器时钟。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "62c1bf361963b6deede28318ac91c2d7b65aaae6697034acb212ad5df56133c1",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/session-rules.md",
+      "heading": "退出",
+      "start_line": 17,
+      "end_line": 19,
+      "source_sha256": "13317bf3f908b09dec677bc28a403e577efb47c3531d1e3fedec41c4b3b95781",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "## 退出\n\n退出会立即撤销会话。调用者必须保存 `logout` 返回的新会话对象；已经撤销的会话不能恢复有效。重复退出保持原撤销时间。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "a4b82a41fee274efaa7bfd94b7fbd0a95d098187d7ec8b692145c7ea9f76ab5b",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/session-rules.md",
+      "heading": "与 TypeScript 服务的边界",
+      "start_line": 21,
+      "end_line": 23,
+      "source_sha256": "13317bf3f908b09dec677bc28a403e577efb47c3531d1e3fedec41c4b3b95781",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "## 与 TypeScript 服务的边界\n\n现有 `src/utils/token.ts` 的教学 token **没有 TTL**，Python 会话模块尚未接入 `POST /api/login` 或 `GET /api/profile`。不能据此声称现有 TypeScript 登录接口已支持 30 分钟到期。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "44be665058d1ca366fd72ae55f5e1f117d469329620c84ab87b5e28a856bbf92",
+    "embedding": null,
+    "metadata": {
+      "file_path": "docs/testing.md",
+      "heading": "Python 会话测试命令",
+      "start_line": 1,
+      "end_line": 15,
+      "source_sha256": "66e7abad158c2bf6550ca6afde08cd04f5c235b1da8db85a8501865ed4e5e533",
+      "project": "login_demo",
+      "record_type": "project_rule"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "# Python 会话测试命令\n\n在 `login_demo` 目录执行：\n\n```bash\npython -m pytest tests/test_session.py -q\n```\n\n这是当前版本的会话测试入口。测试文件为 `tests/test_session.py`，模块实现为 `app/session.py`，有效期配置为 `app/config.py`。\n\n先使用 Python 3.9 或更新版本创建虚拟环境，并在环境中安装 `pytest`。测试不依赖 TypeScript 服务、网络服务、API Key 或真实账户。\n\n用例覆盖固定 30 分钟有效期、创建前、创建时、到期前一秒、恰好到期、到期后一秒、读取不续期、立即退出、重复退出、到期后退出，以及时区和空用户标识校验。\n\n如果测试文件在其他版本发生迁移，应先读取当前版本的本文件与文件目录，再执行对应命令；历史 memory 中的命令不应覆盖当前文档。",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "8b7872d3a369215e66fb81e23aa00697c74da6311ec7f6b6b70ecd79b0b65855",
+    "embedding": null,
+    "metadata": {
+      "file_path": "app/config.py",
+      "heading": "module",
+      "start_line": 1,
+      "end_line": 3,
+      "source_sha256": "a13fb02a2e797ca0182f3ca9d08f1d6676bf92c5a0bb7560a48442aeaf6ae3e3",
+      "project": "login_demo",
+      "record_type": "source_code"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "\"\"\"Configuration for the Python teaching example, not the TypeScript service.\"\"\"\n\nSESSION_TTL_SECONDS = 30 * 60",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "094c16235bdb1a89e686090b52fd5c278ceb4f38f5ac3d4f4f7014601a04272f",
+    "embedding": null,
+    "metadata": {
+      "file_path": "app/session.py",
+      "heading": "module",
+      "start_line": 1,
+      "end_line": 47,
+      "source_sha256": "088a15818cae21b4a54e040afabbebef1122d2e82bac8d4ead7d520e085626ad",
+      "project": "login_demo",
+      "record_type": "source_code"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "\"\"\"Small, deterministic session lifecycle used by the retrieval exercises.\n\nThis module is not connected to the TypeScript HTTP application. It models\nexpiration and logout without issuing tokens or persisting user credentials.\n\"\"\"\n\nfrom dataclasses import dataclass, replace\nfrom datetime import datetime, timedelta, timezone\nfrom typing import Optional\n\nfrom app.config import SESSION_TTL_SECONDS\n\n\n@dataclass(frozen=True)\nclass Session:\n    user_id: str\n    created_at: datetime\n    expires_at: datetime\n    revoked_at: Optional[datetime] = None\n\n\ndef _time(now: Optional[datetime]) -> datetime:\n    value = now if now is not None else datetime.now(timezone.utc)\n    if value.tzinfo is None or value.utcoffset() is None:\n        raise ValueError(\"Session timestamps must include a timezone\")\n    return value\n\n\ndef create_session(user_id: str, *, now: Optional[datetime] = None) -> Session:\n    \"\"\"Create a session with a fixed expiration; reads never extend its TTL.\"\"\"\n    if not user_id or not user_id.strip():\n        raise ValueError(\"user_id must not be empty\")\n    created_at = _time(now)\n    return Session(\n        user_id=user_id,\n        created_at=created_at,\n        expires_at=created_at + timedelta(seconds=SESSION_TTL_SECONDS),\n    )\n\n\ndef is_session_valid(session: Session, *, now: Optional[datetime] = None) -> bool:\n    \"\"\"Validity uses the half-open interval [created_at, expires_at).\"\"\"\n    checked_at = _time(now)\n    return (\n        session.revoked_at is None\n        and session.created_at <= checked_at < session.expires_at\n    )",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  },
+  {
+    "id_": "db98d034a247a768cc242af42b4908e310edc582423490a37525056e7cce934e",
+    "embedding": null,
+    "metadata": {
+      "file_path": "app/session.py",
+      "heading": "module",
+      "start_line": 50,
+      "end_line": 57,
+      "source_sha256": "088a15818cae21b4a54e040afabbebef1122d2e82bac8d4ead7d520e085626ad",
+      "project": "login_demo",
+      "record_type": "source_code"
+    },
+    "excluded_embed_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "excluded_llm_metadata_keys": [
+      "file_path",
+      "heading",
+      "start_line",
+      "end_line",
+      "source_sha256",
+      "project",
+      "record_type"
+    ],
+    "relationships": {},
+    "metadata_template": "{key}: {value}",
+    "metadata_separator": "\n",
+    "text": "def logout(session: Session, *, now: Optional[datetime] = None) -> Session:\n    \"\"\"Return a revoked copy. The caller must retain this returned session.\"\"\"\n    revoked_at = _time(now)\n    if revoked_at < session.created_at:\n        raise ValueError(\"Logout cannot precede session creation\")\n    if session.revoked_at is not None:\n        return session\n    return replace(session, revoked_at=revoked_at)",
+    "mimetype": "text/plain",
+    "start_char_idx": null,
+    "end_char_idx": null,
+    "text_template": "{metadata_str}\n\n{content}",
+    "class_name": "TextNode"
+  }
+]

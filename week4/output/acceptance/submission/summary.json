@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "real_model_required": true,
+  "checks": {
+    "unit_tests_passed": true,
+    "memory_persisted": true,
+    "memory_real_write_tool": true,
+    "memory_fresh_session": true,
+    "memory_read_from_disk": true,
+    "memory_lookup_read_only": true,
+    "memory_detects_stale_sources": true,
+    "memory_updated_same_record": true,
+    "memory_new_command_passed": true,
+    "memory_three_real_sessions": true,
+    "memory_deleted_not_readable": true,
+    "memory_project_isolation": true,
+    "real_embedding_and_index": true,
+    "three_way_top5": true,
+    "answer_30_with_citation": true,
+    "rag_rejects_stale_sources": true,
+    "answer_20_with_new_citation": true,
+    "same_nodes_both_indexes": true,
+    "old_chunks_excluded": true,
+    "no_old_ttl_in_active_corpus": true,
+    "new_citations_match_current_sources": true,
+    "original_demo_preserved": true,
+    "six_screenshots": true
+  },
+  "output": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/submission",
+  "unit_tests": "...............                                                          [100%]\n15 passed in 2.38s",
+  "ttl_changed_files": [
+    "README.md",
+    "docs/faq.md",
+    "docs/session-rules.md",
+    "docs/testing.md",
+    "app/config.py",
+    "tests/test_session.py"
+  ],
+  "sessions": [
+    "01a186bc-f0ba-776a-94f2-fd70211021e7",
+    "01a186bd-0e18-76ef-b517-6470f435d207",
+    "01a186bd-2dd3-74ef-86a7-471f27a540de"
+  ],
+  "rag": {
+    "node_count": 17,
+    "embedding": {
+      "provider": "fastembed-onnx",
+      "model": "BAAI/bge-small-zh-v1.5",
+      "real_embedding": true,
+      "implementation": "fastembed-0.9.1-passage-query",
+      "model_files_sha256": "a003ee8a6ac75d428aac9a5803702f13d8ae04923438df3feedb121d568cb33d"
+    },
+    "dimension": 512,
+    "model": "deepseek-flash",
+    "before_generation": "43edd037ac7e4438923f4a7f423bf5fb",
+    "after_generation": "5c7eb058463640e592f461550a391e40",
+    "removed_node_count": 12
+  },
+  "completed_at": "2026-10-29T08:18:46.965722+00:00"
+}

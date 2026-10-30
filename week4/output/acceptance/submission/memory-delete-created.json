@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "project_id": "626851423a2a320eef040468",
+  "saved_path": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/submission/memory-store/626851423a2a320eef040468/delete-demo.json",
+  "record": {
+    "schema_version": 1,
+    "id": "delete-demo",
+    "project_id": "626851423a2a320eef040468",
+    "project_root": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/submission/memory-project",
+    "kind": "fact",
+    "title": "删除验证",
+    "content": "这是一条仅用于删除验收的临时项目记录。",
+    "sources": [
+      {
+        "path": "docs/testing.md",
+        "sha256": "7f6b78f078e7e7e1b15bab1b4d4dc46d784dcf222a7fa8965b5f4f736bbed233",
+        "checked_at": "2026-10-29T08:18:35.202199+00:00"
+      }
+    ],
+    "version": 1,
+    "created_at": "2026-10-29T08:18:35.202328+00:00",
+    "updated_at": "2026-10-29T08:18:35.202328+00:00",
+    "execution": null,
+    "assertion_status": "source_linked_not_independently_verified"
+  },
+  "verification": {
+    "sources_current": true,
+    "status": "current",
+    "checked_at": "2026-10-29T08:18:35.203542+00:00",
+    "sources": [
+      {
+        "path": "docs/testing.md",
+        "exists": true,
+        "expected_sha256": "7f6b78f078e7e7e1b15bab1b4d4dc46d784dcf222a7fa8965b5f4f736bbed233",
+        "actual_sha256": "7f6b78f078e7e7e1b15bab1b4d4dc46d784dcf222a7fa8965b5f4f736bbed233",
+        "matches": true
+      }
+    ],
+    "meaning": "Hash checks establish source freshness, not truth of arbitrary assertions."
+  }
+}

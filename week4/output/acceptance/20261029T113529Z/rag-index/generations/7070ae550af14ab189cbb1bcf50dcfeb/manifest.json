@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "generation": "7070ae550af14ab189cbb1bcf50dcfeb",
+  "project_root": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/rag-project",
+  "sources": {
+    "docs/architecture.md": "cf75e8201c2d31839f55958f5a3b003b0ea2257ef73b22cc569e571f3636a760",
+    "docs/faq.md": "1cc324ef25d06fed37d018d13322baa7685440c2650d917e73bd3d436ee9db99",
+    "docs/logout.md": "1bbe0d55172236664144e68a64aeef52cf8996c28dfa37ff96ec9599c79fbc26",
+    "docs/scope.md": "0244b1ebe86920d73f2c3012b983dc64292005f6f8f93b3066b5d68101664188",
+    "docs/session-rules.md": "c858dacb571fffd05cdb94b9bf7bf8df6dabd660b6b43375583175676b614e1e",
+    "docs/testing.md": "3e1710380e02a1793f1ef586a9afdb381f76b61ee8173a8649104e5546d3be51",
+    "app/config.py": "15edaceb24812e4a1c1b6c5ad1b34134ce8fa0864fb328a7412c00e8270eaa7d",
+    "app/session.py": "088a15818cae21b4a54e040afabbebef1122d2e82bac8d4ead7d520e085626ad"
+  },
+  "node_count": 17,
+  "node_ids": [
+    "094c16235bdb1a89e686090b52fd5c278ceb4f38f5ac3d4f4f7014601a04272f",
+    "1964df42756fa4907d90b3a7efac7cbd340e642147d5043ec68aeb69f7bb733b",
+    "1df4b3e0ad3d3edd0535facec8de45fd40ea7d8856b622c84896cbc52b4fdb21",
+    "1e7d5636c1b03ee518804666eba07d81e746b085a061297d1ab80ca245d386d4",
+    "28ab502e53efe4174bd4796e157f73379b2c71bf024052da4390012bb31a0bec",
+    "461e1311442f53edb4ab11e1f9c61417285b5fe979a24a0e0435de6fa4bee60a",
+    "46d02f6fc5299f14c6e66fa33cd2fc1746c27c9e452bdc408aa67a9437e51ed9",
+    "5a3c2c33af45e5f869570e15692942bd23a111850021e3a423b7e66dbee76b00",
+    "5d8b79488958319bbc454a07e71f726d9e24e1328397b90b441cdeb86121808c",
+    "777e439a2007e24206b6a692d511b37850f3be5c782a08ed9ac1044f5106af2f",
+    "7fe8fd76a23474744d632031ce626cf6fec75c373932e849276ce6d29b8f38ac",
+    "801b5d8775491baee8b2cb271f1296747641c5a7d9fdfa82d54979d8f923e2a0",
+    "c46787a41c10e35d8f73d687a8f48b3406236e0b8d69de1c38c99b63057d6096",
+    "d3b489a65bb4bada3310758b00e6cdd218130711c10311f7ec438603814f04d9",
+    "db98d034a247a768cc242af42b4908e310edc582423490a37525056e7cce934e",
+    "e486d8b08efb7c97be527fea905d26e7fd5151efabd580344a7b54344c4bc3bc",
+    "fda02a4e4c91e3db481f22cd588a969c84a97aa15abb4f056be63650ec688eac"
+  ],
+  "embedding": {
+    "provider": "fastembed-onnx",
+    "model": "BAAI/bge-small-zh-v1.5",
+    "real_embedding": true,
+    "implementation": "fastembed-0.9.1-passage-query",
+    "model_files_sha256": "a003ee8a6ac75d428aac9a5803702f13d8ae04923438df3feedb121d568cb33d"
+  },
+  "dimension": 512,
+  "removed_node_ids": [
+    "44be665058d1ca366fd72ae55f5e1f117d469329620c84ab87b5e28a856bbf92",
+    "542fbc32bee6db0385852ee452b0ec8d72e8110e8ae7309cac5a65f2ec602afb",
+    "60493f8a4c9597878926d2c2187ec74a906ec7a1c80829dc380155993af5af01",
+    "62c1bf361963b6deede28318ac91c2d7b65aaae6697034acb212ad5df56133c1",
+    "6dc42ee98950a867ff75904dc611e355acfe6c196a9ddf84581353311c857d39",
+    "823d4cca1a5edcd4d7ea6d850c74714306d69f8f58da82b3e7b38354da957396",
+    "898b01d35c96dcb1236f2312b6cb32e93afe9c4ccdd3a0d1fc1768b902cad18e",
+    "8b7872d3a369215e66fb81e23aa00697c74da6311ec7f6b6b70ecd79b0b65855",
+    "a4b82a41fee274efaa7bfd94b7fbd0a95d098187d7ec8b692145c7ea9f76ab5b",
+    "adfe44ff8027b68ab5d5b48dcc9968074bd40277368e9cead84766c6cccf0378",
+    "c0e98bbd90ba522afe489469482fecef67e19a564b0855757babefcd9406112a",
+    "c9918d9f7faba2542d40b1fd0f1693f00f8058f2754b6ba05a252d7c5e455685"
+  ],
+  "previous_generation": "db4d6570e37d4fee967e7758318a4a2a",
+  "embedding_metrics": {
+    "calls": 2,
+    "texts": 17,
+    "seconds": 0.3227,
+    "api_tokens": null
+  },
+  "build_seconds": 0.6167,
+  "artifacts": {
+    "bm25.json": "b6fe4a53b7c664ed9112c9838a5aaad2b4f7ab45aeb18ac43eb9a58795bff651",
+    "nodes.json": "81e559bd2cabb52fb0746f0abce1f028e6b91b2801077b45e5ebd7b73a6914fa",
+    "vector/image__vector_store.json": "d17ed74c1649a438e518a8dc56a7772913dfe1ea7a7605bce069c63872431455",
+    "vector/graph_store.json": "8e0a77744010862225c69da83c585f4f8a42fd551b044ce530dbb1eb6e16742c",
+    "vector/index_store.json": "bf0420261f6b3e5701438b28e18eb87e59d9ee859d586bf7858fcc8271d6d2f0",
+    "vector/docstore.json": "c7e75fde0dc9d71997fc1e1cac1204fe2f6490cbf2e05c3df780236402535620",
+    "vector/default__vector_store.json": "bfd877a7b49a149187ee522cb4935fda556ad15bae1674787abc2e659002d87a"
+  }
+}

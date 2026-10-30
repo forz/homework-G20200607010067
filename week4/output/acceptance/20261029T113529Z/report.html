@@ -1,0 +1,378 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>作业四 · 真实验收证据</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef2f7; color: #172337; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; line-height: 1.6; }
+main { width: 1260px; margin: 0 auto; padding: 26px 0 50px; }
+.overview { padding: 26px 32px; background: #172b47; color: white; border-radius: 14px; margin-bottom: 24px; }
+.overview p { color: #d0dcef; margin: 8px 0; }
+.overview code { color: #e2ebf8; }
+h1 { margin: 0; font-size: 30px; } h2 { font-size: 26px; margin: 0; } h3 { margin: 24px 0 10px; font-size: 18px; }
+p { margin: 9px 0; } a { color: #356aa3; text-decoration: none; overflow-wrap: anywhere; }
+.evidence-card { background: white; padding: 30px 34px; border: 1px solid #dce4ef; border-radius: 14px; margin: 24px 0; overflow: hidden; }
+.evidence-card header { display: flex; gap: 18px; padding-bottom: 20px; margin-bottom: 22px; border-bottom: 2px solid #e5ecf5; align-items: center; }
+header p { margin: 4px 0 0; color: #667589; }
+.step { flex: none; width: 76px; height: 56px; display: grid; place-items: center; font-weight: 750; color: #245a94; background: #e8f1fb; border-radius: 10px; }
+.facts { margin: 14px 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 7px 16px; }
+.facts dt { color: #617185; }.facts dd { margin: 0; overflow-wrap: anywhere; }
+code, pre { font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace; font-size: 13px; overflow-wrap: anywhere; white-space: pre-wrap; }
+code { color: #244366; }.hash { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; color: #708096; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 5px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+.good { background: #e7f5eb; color: #24663b; }.bad { background: #fceae8; color: #a83e32; }.neutral { background: #edf0f4; color: #606b7a; }
+.notice { padding: 12px 15px; background: #fff6df; border-left: 3px solid #d6a64b; color: #705822; margin: 16px 0; }
+.checks { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 13px 16px; margin: 16px 0; background: #f4f7fb; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 14px 0; font-size: 14px; }
+th { text-align: left; color: #65758b; background: #f2f5f9; font-weight: 650; }
+td, th { padding: 10px 12px; border: 1px solid #e0e7ef; vertical-align: top; overflow-wrap: anywhere; }
+table th:first-child { width: 52px; } table th:nth-child(2) { width: 170px; }
+.source-table th:first-child { width: 260px; }.source-table th:nth-child(2) { width: auto; }.source-table th:nth-child(3), .source-table th:nth-child(4) { width: 100px; }
+.citation-table th:first-child { width: 62px; }.citation-table th:nth-child(2) { width: auto; }.citation-table th:last-child { width: 104px; }
+.answer { border: 1px solid #cde4d6; background: #f0f8f3; border-radius: 9px; padding: 18px 21px; margin: 22px 0; }
+.eyebrow { color: #337153; font-size: 13px; font-weight: 650; margin-bottom: 10px; }
+.answer-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.75; }
+.retrieval-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.retrieval-column h3 { background: #edf3fb; border-radius: 7px; padding: 11px 13px; margin-top: 8px; }
+small { font-size: 12px; color: #6e7d91; font-weight: normal; }.hit { padding: 12px 13px; border: 1px solid #dfe7f1; border-radius: 7px; margin: 10px 0; }
+.rank { font-weight: 750; color: #2a588a; }.rank span { float: right; color: #6d7d92; font-size: 12px; font-weight: 500; }
+.source { margin-top: 5px; }.source code { font-size: 12px; }.heading { font-size: 12px; color: #778496; margin: 4px 0; }
+.hit p { font-size: 13px; white-space: pre-wrap; line-height: 1.6; }.json { background: #f3f6fa; padding: 16px; border-radius: 8px; }
+blockquote { margin: 10px 0 0; border-left: 3px solid #c4d4e6; padding: 4px 12px; background: #f7f9fc; white-space: pre-wrap; }
+footer { border-top: 1px solid #dce5f0; margin-top: 24px; padding-top: 14px; color: #7a8798; font-size: 12px; line-height: 1.8; }
+summary { cursor: pointer; } .raw { margin-top: 16px; }
+</style></head><body><main><div class="overview"><h1>作业四 · pi-okf 与混合检索 RAG</h1><p>六项提交证据 · 基于真实执行回执生成</p><p>总体验收：<span class="badge good">通过</span>　运行目录：<code>20261029T113529Z</code></p><p>第一题使用 pi-okf Markdown 知识包；格式校验与来源/执行核验分开记录。</p><p>截图保留完整卡片；原始模型回答与来源引用可在对应 JSON 中复核。</p></div><section id="memory-write" class="evidence-card"><header><div class="step">01 / 06</div><div><h2>pi-okf · 建库与写入</h2><p>通过原包 /okf-init 工作流，真实模型基于项目文件与测试回执编写 Markdown 概念。</p></div></header><dl class="facts"><dt>长期记忆实现</dt><dd><code>pi-okf@0.4.0</code></dd><dt>知识包目录</dt><dd><code>/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf</code></dd><dt>会话 ID</dt><dd><code>01a18771-a448-70a1-97a6-3663615d109c</code></dd><dt>Markdown 保存路径</dt><dd><code>/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf/testing/session-tests.md</code></dd><dt>项目 / 记录 / 版本</dt><dd><code>13606cfefd568362641b942b / session-tests / v1</code></dd><dt>执行命令</dt><dd><code>python -m pytest tests/test_session.py -q</code></dd><dt>实际执行结果</dt><dd><code>returncode=0 · counts={&#x27;passed&#x27;: 15}</code></dd><dt>执行时间</dt><dd><code>2026-10-29T11:35:38.349930+00:00</code></dd></dl><table class="source-table"><thead><tr><th>来源文件</th><th>保存时 SHA-256（完整）</th><th>核验时存在</th><th>哈希核验</th></tr></thead><tbody><tr><td><code>app/config.py</code></td><td><code>a13fb02a2e797ca0182f3ca9d08f1d6676bf92c5a0bb7560a48442aeaf6ae3e3</code></td><td><span class="badge good">存在</span></td><td><span class="badge good">一致</span></td></tr><tr><td><code>app/session.py</code></td><td><code>088a15818cae21b4a54e040afabbebef1122d2e82bac8d4ead7d520e085626ad</code></td><td><span class="badge good">存在</span></td><td><span class="badge good">一致</span></td></tr><tr><td><code>docs/testing.md</code></td><td><code>66e7abad158c2bf6550ca6afde08cd04f5c235b1da8db85a8501865ed4e5e533</code></td><td><span class="badge good">存在</span></td><td><span class="badge good">一致</span></td></tr><tr><td><code>tests/test_session.py</code></td><td><code>c87d720b4900f7831e8b1497481e37b08e9aa58803473ed21a6ef8011d073b39</code></td><td><span class="badge good">存在</span></td><td><span class="badge good">一致</span></td></tr></tbody></table><div class="checks">pi-okf 原生格式校验 <span class="badge good">通过</span> <span>警告数：0</span> 来源当前一致 <span class="badge good">通过</span></div><p class="hash">格式校验只检查 OKF 结构；来源/执行核验由独立证据检查完成，不等同于全部业务行为正确。</p><h3>实际 Markdown 正文（前 1200 字，完整文件见原始证据）</h3><pre class="json"># 当前测试入口
+
+项目根目录（当前工作目录）为 `/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project`。
+在该目录下执行：
+
+```bash
+python -m pytest tests/test_session.py -q
+```
+
+- 测试文件：`tests/test_session.py`
+- 模块实现：`app/session.py`
+- 有效期配置：`app/config.py`
+- 文档来源：`docs/testing.md`
+
+以上路径与命令取自 `docs/testing.md` 的被校验快照（sha256 `66e7abad…e5e533`），并在本次实际执行中通过。
+
+# 运行前提
+
+- 需要 Python 3.9 或更新版本，在虚拟环境中安装 `pytest`。
+- 测试不依赖 TypeScript 服务、网络服务、API Key 或真实账户。
+
+本次实际执行使用的解释器为 `/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/.venv/bin/python`，附加了 `-p no:cacheprovider`。
+
+# 覆盖的用例范围
+
+测试文件覆盖固定 30 分钟有效期、创建前、创建时、到期前一秒、恰好到期、到期后一秒、读取不续期、立即退出、重复退出、到期后退出，以及时区和空用户标识校验。
+
+# 来源
+
+- `docs/testing.md`：测试命令与前提说明
+- `tests/test_session.py`：测试用例本身
+- `app/session.py`：被测会话模块
+- `app/config.py`：有效期配置
+
+脚本来源以 `sources[].resource` 的 `file://` 绝对 URI 记录；各来源的实际内容指纹见 `source_snapshots`。
+
+# 执行与验证范围
+
+本次 `session_evidence capture` 已真实执行上述命令：
+
+| 项目 | 值 |
+| --- | --- |
+| 开始时间 | 2026-10-29T11:35:38.119358+00:00 |
+| 结束时间 | 2026-10-29T11:35:38.349930+00:00 |
+| 返回码 | 0 |
+| 通过用例数 | 15 |
+| 证据回执 | `evidence/test-bb37c17c83784dfea977088b98d3b7df.json`（相对项目根目录） |
+
+回执路径 `receipt_path` 为</pre><div class="answer"><div class="eyebrow">模型原始回答 · deepseek-v4-flash · real_model=True</div><div class="answer-text">已完成 `/okf-init` 工作流（原版 pi-okf@0.4.0），仅修改 `okf/` 目录，未改动任何业务文件。
+
+## 实际保存路径
+
+项目根：`/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project`
+
+| 文件 | 说明 |
+| --- | --- |
+| `okf/testing/session-tests.md` | 长期记忆概念（`type: Fact`），含 capture.metadata 全部字段 |
+| `okf/testing/delete-demo.md` | 删除验收临时占位概念，来源 `docs/testing.md` |
+| `okf/index.md` | 根索引，`okf_version: &quot;0.2&quot;`，已加两个概念链接 |
+| `okf/log.md` | 2026-10-29 条目：创建、决策（不建 `testing/index.md`） |
+
+未创建 `okf/testing/index.md`，也未创建其他概念。
+
+## 执行证据（真实执行，非声明）
+
+调用 `session_evidence capture` 实际运行 `python -m pytest tests/test_session.py -q`：
+- 解释器：`.../week4/.venv/bin/python`，附加 `-p no:cacheprovider`
+- 返回码 `0`，`passed: 15`，耗时 `0.231s`
+- 起止：`2026-10-29T11:35:38.119358+00:00` → `2026-10-29T11:35:38.349930+00:00`
+- 回执：`evidence/test-bb37c17c83784dfea977088b98d3b7df.json`（相对项目根，正文仅以代码文本引用）
+
+元数据映射方式：`generated.at` = 回执 `finished_at`，`generated.by` = `process:pi-okf`；`revision`、`receipt_path`、`source_snapshots`、`execution` 及 `project_id`/`project_root`/`record_id`/`test_entry`/`test_command` 原样复制。标准 `sources` 每项为真实来源的 `file:///` 绝对 URI（`docs/testing.md`、`tests/test_session.py`、`app/session.py`、`app/config.py`），与自定义 `source_snapshots` 分开。正文只用代码文本写项目路径，无越界相对链接。
+
+## 核验结果
+
+1. `okf_validate okf` → **通过**：2 concept(s)、4 Markdown 文件、**0 error / 0 warning**。
+2. `session_evidence verify` → `ok: true`，`assertion_status: test_execution_verified`，`verification.sources_current: true`，`status: current`，`receipt_matches: true`；四个来源文件 sha256 全部 `matches: true`（`app/config.py`、`app/session.py`、`docs/testing.md`、`tests/test_session.py`）。
+
+注意：`verify` 的含义是来源哈希确立新鲜度、回执相等性验证已记录的执行为真，并不逐条验证正文中的所有叙述；`session-tests.md` 正文也已写明验证范围与下次必须重新核对的事项（重读 `docs/testing.md`、比对 sha256、迁移后重新执行）。未读取任何密码、密钥或环境配置。</div></div><footer><strong>截图说明：</strong>这是实际执行回执生成的报告页面，非原始终端截图；没有模拟模型回答。<br>原始证据：<a href="memory-write.jsonl.summary.json">memory-write.jsonl.summary.json</a> · <a href="memory-before.json">memory-before.json</a> · <a href="memory-before.md">memory-before.md</a> · <a href="memory-validate-before.json">memory-validate-before.json</a></footer></section><section id="memory-read" class="evidence-card"><header><div class="step">02 / 06</div><div><h2>pi-okf · 新会话查询与核对</h2><p>独立 pi 新会话从 index.md 定位并实际读取概念，再核对当前来源。</p></div></header><dl class="facts"><dt>写入会话 ID</dt><dd><code>01a18771-a448-70a1-97a6-3663615d109c</code></dd><dt>新会话 ID</dt><dd><code>01a18772-07ae-7f98-b1f2-46729174b7a3</code></dd><dt>读取记录路径</dt><dd><code>/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf/testing/session-tests.md</code></dd></dl><div class="checks">独立会话 ID <span class="badge good">通过</span> 工具执行 <span class="badge good">通过</span></div><table><thead><tr><th>#</th><th>实际调用工具</th><th>参数</th></tr></thead><tbody><tr><td>1</td><td><code>read</code></td><td><code>{&quot;path&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/node_modules/pi-okf/skills/okf/SKILL.md&quot;}</code></td></tr><tr><td>2</td><td><code>read</code></td><td><code>{&quot;path&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf/index.md&quot;}</code></td></tr><tr><td>3</td><td><code>grep</code></td><td><code>{&quot;pattern&quot;: &quot;login_demo|session-tests&quot;, &quot;path&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf&quot;}</code></td></tr><tr><td>4</td><td><code>read</code></td><td><code>{&quot;path&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf/testing/session-tests.md&quot;}</code></td></tr><tr><td>5</td><td><code>read</code></td><td><code>{&quot;path&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/docs/testing.md&quot;}</code></td></tr><tr><td>6</td><td><code>read</code></td><td><code>{&quot;path&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/tests/test_session.py&quot;}</code></td></tr><tr><td>7</td><td><code>session_evidence</code></td><td><code>{&quot;action&quot;: &quot;verify&quot;}</code></td></tr></tbody></table><div class="answer"><div class="eyebrow">模型原始回答 · deepseek-v4-flash · real_model=True</div><div class="answer-text">## 读取路径与定位
+
+| 步骤 | 结果 |
+| --- | --- |
+| `okf/index.md` | 在 Testing → Contents 下命中 `testing/session-tests.md` |
+| grep `login_demo\|session-tests`（仅限 `okf/`） | 有 4 个文件命中（index.md、log.md、testing/delete-demo.md、testing/session-tests.md） |
+| 概念文件 | `/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf/testing/session-tests.md` |
+
+## 测试入口与命令（依据当前 `docs/testing.md`）
+
+- 测试入口文件：`tests/test_session.py`
+- 命令：`python -m pytest tests/test_session.py -q`（在项目根目录 `.../memory-project` 下执行）
+- 被测实现：`app/session.py`；配置来源：`app/config.py`
+- 前提：Python 3.9+，虚拟环境内安装 pytest；不依赖 TypeScript 服务、网络、API Key 或真实账户
+- 覆盖范围（文档与 `tests/test_session.py` 一致）：30 分钟固定有效期、创建前、创建时、到期前一秒、恰好到期、到期后一秒、读取不续期、立即退出、重复退出、到期后退出、时区处理及空 `user_id` 校验。
+
+## 来源文件核对（`session_evidence verify`，本次读取，耗时 2026-10-29T11:36:03Z）
+
+| 来源 | 存在 | SHA256 期望 = 实际 | 匹配 |
+| --- | --- | --- | --- |
+| `docs/testing.md` | 是 | `66e7abad…e5e533` | ✅ |
+| `tests/test_session.py` | 是 | `c87d720b…073b39` | ✅ |
+| `app/session.py` | 是 | `088a1581…5626ad` | ✅ |
+| `app/config.py` | 是 | `a13fb02a…ae3e3` | ✅ |
+
+- `verification.status = current`，`sources_current = true`，`receipt_matches = true`，`assertion_status = test_execution_verified`
+- 我逐行读取的 `docs/testing.md`、`tests/test_session.py` 内容与概念正文描述一致（30 分钟 TTL、边界参数化用例、幂等 logout、naive datetime 与空 user_id 拒绝等）。
+- 概念 frontmatter 与工具返回的 metadata 完全一致（`revision: 1`、`receipt_path: evidence/test-bb37c17c83784dfea977088b98d3b7df.json`、4 条 `source_snapshots`、`execution` 各项未改动，包括 `passed: 15`、`returncode: 0`、stdout/stderr 摘要）。
+- `sources[].resource` 均为真实绝对 `file://` URI，指向项目内 4 个文件；正文用代码文本记录路径与回执，无越界相对链接。
+
+## 历史测试通过 vs 本次核对（区分）
+
+- **历史（概念中保存的执行证据，revision 1）**：2026-10-29T11:35:38Z 由 `session_evidence capture` 真实运行文档命令，`returncode 0`，15 个用例通过，回执 `evidence/test-bb37c17c83784dfea977088b98d3b7df.json`。这属于过去某次执行的记录，本次未重跑，因此本次会话不新增“已通过”的断言。
+- **本次（只读核对）**：只验证了 4 个来源文件存在且 SHA256 与快照一致、回执与元数据一致，即“来源未变化、记录的执行为真”。工具返回的说明也明确：来源哈希只保证新鲜度，回执一致性验证的是记录的执行为真，而非每条散文断言。本次未运行 pytest。
+
+## 本次动作边界
+
+未写入或修改任何概念文件，未运行测试，未更新 `okf/log.md`，未读取密码/密钥/环境配置。未执行 `okf_validate`（属只读阶段外的写入校验流程，本次无改动可校验）。</div></div><div class="notice">长期记忆来自磁盘上的 OKF Markdown，不由启动器注入答案。来源哈希一致说明文件未变；历史测试结果不是新会话重新执行测试的证据。</div><footer><strong>截图说明：</strong>这是实际执行回执生成的报告页面，非原始终端截图；没有模拟模型回答。<br>原始证据：<a href="memory-read.jsonl.summary.json">memory-read.jsonl.summary.json</a> · <a href="memory-before.json">memory-before.json</a></footer></section><section id="memory-update" class="evidence-card"><header><div class="step">03 / 06</div><div><h2>pi-okf · 迁移后更新原概念</h2><p>通过原包 /okf-update 工作流，核对变化并实际执行新测试入口，更新同一个 Markdown 文件。</p></div></header><dl class="facts"><dt>Markdown 保存路径</dt><dd><code>/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf/testing/session-tests.md</code></dd><dt>记录版本</dt><dd><code>v1 → v2</code></dd><dt>当前测试命令</dt><dd><code>python -m pytest tests/auth/test_session.py -q</code></dd><dt>实际执行结果</dt><dd><code>{&#x27;passed&#x27;: 15}</code></dd><dt>更新前 / 后状态</dt><dd><code>stale → current</code></dd></dl><div class="checks">保存路径未变 <span class="badge good">通过</span> 记录 ID 未变 <span class="badge good">通过</span></div><h3>更新前发现的来源变化</h3><table><thead><tr><th style="width:65%">来源</th><th>文件</th><th>核验</th></tr></thead><tbody><tr><td><code>docs/testing.md</code></td><td><span class="badge good">存在</span></td><td><span class="badge bad">已变化</span></td></tr><tr><td><code>tests/test_session.py</code></td><td><span class="badge bad">缺失</span></td><td><span class="badge bad">已变化</span></td></tr></tbody></table><h3>更新后的来源</h3><table class="source-table"><thead><tr><th>来源文件</th><th>保存时 SHA-256（完整）</th><th>核验时存在</th><th>哈希核验</th></tr></thead><tbody><tr><td><code>app/config.py</code></td><td><code>a13fb02a2e797ca0182f3ca9d08f1d6676bf92c5a0bb7560a48442aeaf6ae3e3</code></td><td><span class="badge good">存在</span></td><td><span class="badge good">一致</span></td></tr><tr><td><code>app/session.py</code></td><td><code>088a15818cae21b4a54e040afabbebef1122d2e82bac8d4ead7d520e085626ad</code></td><td><span class="badge good">存在</span></td><td><span class="badge good">一致</span></td></tr><tr><td><code>docs/testing.md</code></td><td><code>7f6b78f078e7e7e1b15bab1b4d4dc46d784dcf222a7fa8965b5f4f736bbed233</code></td><td><span class="badge good">存在</span></td><td><span class="badge good">一致</span></td></tr><tr><td><code>tests/auth/test_session.py</code></td><td><code>c87d720b4900f7831e8b1497481e37b08e9aa58803473ed21a6ef8011d073b39</code></td><td><span class="badge good">存在</span></td><td><span class="badge good">一致</span></td></tr></tbody></table><div class="checks">pi-okf 原生格式校验 <span class="badge good">通过</span> <span>警告数：0</span> 来源当前一致 <span class="badge good">通过</span></div><p class="hash">格式校验只检查 OKF 结构；来源/执行核验由独立证据检查完成，不等同于全部业务行为正确。</p><h3>实际 Markdown 正文（前 1200 字，完整文件见原始证据）</h3><pre class="json"># 当前测试入口
+
+项目根目录（当前工作目录）为 `/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project`。
+在该目录下执行：
+
+```bash
+python -m pytest tests/auth/test_session.py -q
+```
+
+- 测试文件：`tests/auth/test_session.py`
+- 模块实现：`app/session.py`
+- 有效期配置：`app/config.py`
+- 文档来源：`docs/testing.md`
+
+以上路径与命令取自 `docs/testing.md` 的被校验快照（sha256 `7f6b78f0…bbed233`），并在本次实际执行中通过。测试文件已迁移到 `tests/auth/` 子目录，命令必须带该子路径。
+
+# 运行前提
+
+- 需要 Python 3.9 或更新版本，在虚拟环境中安装 `pytest`。
+- 测试不依赖 TypeScript 服务、网络服务、API Key 或真实账户。
+
+本次实际执行使用的解释器为 `/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/.venv/bin/python`，附加了 `-p no:cacheprovider`。
+
+# 覆盖的用例范围
+
+测试文件覆盖固定 30 分钟有效期、创建前、创建时、到期前一秒、恰好到期、到期后一秒、读取不续期、立即退出、重复退出、到期后退出，以及时区和空用户标识校验。
+
+对应实现语义：有效性使用半开区间 `[created_at, expires_at)`；`logout` 返回撤销副本，重复调用幂等；`logout` 早于创建时间抛出 `ValueError`；无时区时间戳与空白用户标识均被拒绝（`app/session.py`、`app/config.py`）。
+
+# 来源
+
+- `docs/testing.md`：测试命令与前提说明
+- `tests/auth/test_session.py`：测试用例本身
+- `app/session.py`：被测会话模块
+- `app/config.py`：有效期配置
+
+脚本来源以 `sources[].resource` 的 `file://` 绝对 URI 记录；各来源的实际内容指纹见 `source_snapshots`。
+
+# 历史说明
+
+迁移前（`revision: 1`）的入口为 `tests/test_session.py`，命令为 `python -m pytest tests/t</pre><div class="answer"><div class="eyebrow">模型原始回答 · deepseek-v4-flash · real_model=True</div><div class="answer-text">已完成 `/okf-update`（session 模式，原版 pi-okf@0.4.0）。
+
+## 实际保存路径
+- 长期知识：`/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf/testing/session-tests.md`
+- 同步更新：`okf/index.md`（入口说明改为 `tests/auth/test_session.py`）、`okf/log.md`（新增 2026-10-29 Update 条目）
+- 保留未动：`okf/testing/delete-demo.md`（临时概念，`session-tests.md` 未提及/链接它）
+- 未创建 `testing/index.md`，未新建其他概念
+
+## 新命令与执行结果（session_evidence capture，真实执行）
+```
+python -m pytest tests/auth/test_session.py -q
+```
+- 返回码 0，通过 15 个用例，耗时 0.108s
+- 解释器：`.../week4/.venv/bin/python`，附加 `-p no:cacheprovider`
+- 回执：`evidence/test-a0229c5e5bab45babc0fb05a4ffdd854.json`（相对项目根目录）
+- metadata 全部字段（`revision: 2`、`receipt_path`、`source_snapshots`、`execution` 等）原样写入顶层 frontmatter；`generated.at` 采用本次执行的 `finished_at`（2026-10-29T11:36:14.693997+00:00），`generated.by: process:pi-okf`
+- `sources` 使用真实 `file:///` 绝对 URI：`docs/testing.md`、`tests/auth/test_session.py`、`app/session.py`、`app/config.py`（与 `source_snapshots` 自定义字段区分）
+- 旧入口 `tests/test_session.py` 仅出现在正文「历史说明」小节
+
+## 核验结果
+- `okf_validate okf`：**0 errors, 0 warnings**（2 concepts, 4 Markdown files）
+- `session_evidence verify`：`ok: true`、`status: current`、`sources_current: true`、`receipt_matches: true`，`version: 2`，`assertion_status: test_execution_verified`；四个来源 sha256 与快照逐一匹配（含 `docs/testing.md` 新哈希 `7f6b78f0…bbed233`、`tests/auth/test_session.py` `c87d720b…1d073b39`）
+- 未能证明的部分已在正文标注：验证范围仅限该文档命令与这些来源快照，不代表其他测试、TypeScript 服务或端到端流程。</div></div><footer><strong>截图说明：</strong>这是实际执行回执生成的报告页面，非原始终端截图；没有模拟模型回答。<br>原始证据：<a href="memory-update.jsonl.summary.json">memory-update.jsonl.summary.json</a> · <a href="memory-after.json">memory-after.json</a> · <a href="memory-stale.json">memory-stale.json</a> · <a href="memory-after.md">memory-after.md</a> · <a href="memory-validate-after.json">memory-validate-after.json</a></footer></section><section id="rag-build" class="evidence-card"><header><div class="step">04 / 06</div><div><h2>混合 RAG · 分块与索引持久化</h2><p>LlamaIndex 节点用于两路索引；真实中文 ONNX Embedding 与 BM25 共享来源。</p></div></header><dl class="facts"><dt>Embedding 模型</dt><dd><code>BAAI/bge-small-zh-v1.5</code></dd><dt>真实 Embedding</dt><dd><code>True</code></dd><dt>向量维度 / 节点数量</dt><dd><code>512 / 17</code></dd><dt>Generation</dt><dd><code>db4d6570e37d4fee967e7758318a4a2a</code></dd><dt>实际索引路径</dt><dd><code>/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/rag-index/generations/db4d6570e37d4fee967e7758318a4a2a</code></dd><dt>建库用时</dt><dd><code>0.6305 s</code></dd><dt>实际向量化统计</dt><dd><code>{&#x27;calls&#x27;: 2, &#x27;texts&#x27;: 17, &#x27;seconds&#x27;: 0.3295, &#x27;api_tokens&#x27;: None}</code></dd></dl><div class="checks">两路节点 ID 集合一致 <span class="badge good">通过</span> <span>向量 17 / BM25 17 节点</span></div><h3>真实分块样例</h3><dl class="facts"><dt>来源</dt><dd><code>docs/architecture.md</code></dd><dt>小节 / 行号</dt><dd><code>示例架构与来源 / 1–9</code></dd><dt>来源 SHA-256</dt><dd><code>cf75e8201c2d31839f55958f5a3b003b0ea2257ef73b22cc569e571f3636a760</code></dd><dt>节点 ID</dt><dd><code>fda02a4e4c91e3db481f22cd588a969c84a97aa15abb4f056be63650ec688eac</code></dd></dl><pre class="json"># 示例架构与来源
+
+`login_demo` 包含两个独立教学部分。
+
+TypeScript HTTP 示例由 `src/server.ts` 启动，通过 `src/app.ts` 挂载路由；`src/routes/login.ts` 调用 `src/services/auth-service.ts`；后者通过 `src/repositories/user-repository.ts` 访问 `src/db/database.ts` 中的内存表。登录后的 profile 路由通过 `src/middleware/auth-middleware.ts` 处理身份解析。
+
+Python 会话示例位于 `app/`。`app/config.py` 定义会话有效期；`app/session.py` 定义创建、有效性判断和退出行为；`tests/test_session.py` 验证其边界。
+
+这两个部分没有运行时调用关系。课程 RAG 可以检索它们，但回答需要区分适用范围，并引用当前文件。项目文档用于解释业务规则，代码用于确认实现，测试用于证明边界行为。</pre><footer><strong>截图说明：</strong>这是实际执行回执生成的报告页面，非原始终端截图；没有模拟模型回答。<br>原始证据：<a href="rag-build.json">rag-build.json</a></footer></section><section id="rag-query" class="evidence-card"><header><div class="step">05 / 06</div><div><h2>混合 RAG · 三路查询对比与回答</h2><p>登录会话的有效期是多少分钟？</p></div></header><dl class="facts"><dt>查询代次</dt><dd><code>db4d6570e37d4fee967e7758318a4a2a</code></dd><dt>检索参数</dt><dd><code>Top 5；各路候选 10；RRF k=60</code></dd></dl><div class="notice">三路分数含义不同：向量相似度、BM25 分数、RRF 排名融合分，不能直接比较数值大小。</div><div class="retrieval-grid"><div class="retrieval-column"><h3>向量检索 <small>Top 5</small></h3><article class="hit"><div class="rank">#1 <span>score 0.811935</span></div><div class="source"><code>docs/session-rules.md</code></div><div class="heading">固定有效期 · L5–9</div><p>## 固定有效期
+
+登录会话有效期为 **30 分钟**，从创建时间开始计算。配置来源是 `app/config.py` 的 `SESSION_TTL_SECONDS = 30 * 60`，单位为秒。
+
+`create_session` 把创建时间和到期时间写入会话。读取或校验会话不会刷新到期时间，不采用滑动续期。</p></article><article class="hit"><div class="rank">#2 <span>score 0.719760</span></div><div class="source"><code>docs/faq.md</code></div><div class="heading">登录后多久失效？ · L3–5</div><p>## 登录后多久失效？
+
+Python 教学会话创建后 30 分钟失效，规则见 `docs/session-rules.md`，配置见 `app/config.py`。现有 TypeScript token 没有到期机制，这个结论不能直接用于 HTTP 示例。</p></article><article class="hit"><div class="rank">#3 <span>score 0.639692</span></div><div class="source"><code>docs/faq.md</code></div><div class="heading">持续访问会延长会话吗？ · L7–9</div><p>## 持续访问会延长会话吗？
+
+不会。Python 示例采用固定到期时间。每次 `is_session_valid` 只检查，不更新 `expires_at`。</p></article><article class="hit"><div class="rank">#4 <span>score 0.586655</span></div><div class="source"><code>docs/session-rules.md</code></div><div class="heading">与 TypeScript 服务的边界 · L21–23</div><p>## 与 TypeScript 服务的边界
+
+现有 `src/utils/token.ts` 的教学 token **没有 TTL**，Python 会话模块尚未接入 `POST /api/login` 或 `GET /api/profile`。不能据此声称现有 TypeScript 登录接口已支持 30 分钟到期。</p></article><article class="hit"><div class="rank">#5 <span>score 0.550000</span></div><div class="source"><code>docs/faq.md</code></div><div class="heading">重启后会话还在吗？ · L15–17</div><p>## 重启后会话还在吗？
+
+Python 示例只返回内存对象，没有数据库或缓存持久化，也没有跨进程会话恢复能力。Agent 自己的 memory 是另一套系统，不等同于业务登录会话。</p></article></div><div class="retrieval-column"><h3>BM25 关键词 <small>Top 5</small></h3><article class="hit"><div class="rank">#1 <span>score 5.932660</span></div><div class="source"><code>docs/session-rules.md</code></div><div class="heading">固定有效期 · L5–9</div><p>## 固定有效期
+
+登录会话有效期为 **30 分钟**，从创建时间开始计算。配置来源是 `app/config.py` 的 `SESSION_TTL_SECONDS = 30 * 60`，单位为秒。
+
+`create_session` 把创建时间和到期时间写入会话。读取或校验会话不会刷新到期时间，不采用滑动续期。</p></article><article class="hit"><div class="rank">#2 <span>score 3.415715</span></div><div class="source"><code>docs/session-rules.md</code></div><div class="heading">与 TypeScript 服务的边界 · L21–23</div><p>## 与 TypeScript 服务的边界
+
+现有 `src/utils/token.ts` 的教学 token **没有 TTL**，Python 会话模块尚未接入 `POST /api/login` 或 `GET /api/profile`。不能据此声称现有 TypeScript 登录接口已支持 30 分钟到期。</p></article><article class="hit"><div class="rank">#3 <span>score 3.134650</span></div><div class="source"><code>docs/faq.md</code></div><div class="heading">重启后会话还在吗？ · L15–17</div><p>## 重启后会话还在吗？
+
+Python 示例只返回内存对象，没有数据库或缓存持久化，也没有跨进程会话恢复能力。Agent 自己的 memory 是另一套系统，不等同于业务登录会话。</p></article><article class="hit"><div class="rank">#4 <span>score 2.816003</span></div><div class="source"><code>docs/testing.md</code></div><div class="heading">Python 会话测试命令 · L1–15</div><p># Python 会话测试命令
+
+在 `login_demo` 目录执行：
+
+```bash
+python -m pytest tests/test_session.py -q
+```
+
+这是当前版本的会话测试入口。测试文件为 `tests/test_session.py`，模块实现为 `app/session.py`，有效期配置为 `app/config.……（节选，完整内容见原始 JSON）</p></article><article class="hit"><div class="rank">#5 <span>score 2.676275</span></div><div class="source"><code>docs/session-rules.md</code></div><div class="heading">Python 教学样例会话规则 · L1–3</div><p># Python 教学样例会话规则
+
+本文是 `app/session.py` 会话生命周期的权威业务规则，只适用于本目录新增的 Python 教学样例。</p></article></div><div class="retrieval-column"><h3>RRF 混合 <small>Top 5</small></h3><article class="hit"><div class="rank">#1 <span>score 0.032787</span></div><div class="source"><code>docs/session-rules.md</code></div><div class="heading">固定有效期 · L5–9</div><p>## 固定有效期
+
+登录会话有效期为 **30 分钟**，从创建时间开始计算。配置来源是 `app/config.py` 的 `SESSION_TTL_SECONDS = 30 * 60`，单位为秒。
+
+`create_session` 把创建时间和到期时间写入会话。读取或校验会话不会刷新到期时间，不采用滑动续期。</p></article><article class="hit"><div class="rank">#2 <span>score 0.031754</span></div><div class="source"><code>docs/session-rules.md</code></div><div class="heading">与 TypeScript 服务的边界 · L21–23</div><p>## 与 TypeScript 服务的边界
+
+现有 `src/utils/token.ts` 的教学 token **没有 TTL**，Python 会话模块尚未接入 `POST /api/login` 或 `GET /api/profile`。不能据此声称现有 TypeScript 登录接口已支持 30 分钟到期。</p></article><article class="hit"><div class="rank">#3 <span>score 0.031281</span></div><div class="source"><code>docs/faq.md</code></div><div class="heading">登录后多久失效？ · L3–5</div><p>## 登录后多久失效？
+
+Python 教学会话创建后 30 分钟失效，规则见 `docs/session-rules.md`，配置见 `app/config.py`。现有 TypeScript token 没有到期机制，这个结论不能直接用于 HTTP 示例。</p></article><article class="hit"><div class="rank">#4 <span>score 0.031258</span></div><div class="source"><code>docs/faq.md</code></div><div class="heading">重启后会话还在吗？ · L15–17</div><p>## 重启后会话还在吗？
+
+Python 示例只返回内存对象，没有数据库或缓存持久化，也没有跨进程会话恢复能力。Agent 自己的 memory 是另一套系统，不等同于业务登录会话。</p></article><article class="hit"><div class="rank">#5 <span>score 0.030550</span></div><div class="source"><code>docs/testing.md</code></div><div class="heading">Python 会话测试命令 · L1–15</div><p># Python 会话测试命令
+
+在 `login_demo` 目录执行：
+
+```bash
+python -m pytest tests/test_session.py -q
+```
+
+这是当前版本的会话测试入口。测试文件为 `tests/test_session.py`，模块实现为 `app/session.py`，有效期配置为 `app/config.……（节选，完整内容见原始 JSON）</p></article></div></div><div class="answer"><div class="eyebrow">模型原始回答 · deepseek-flash · real_model=True</div><div class="answer-text">登录会话有效期为 30 分钟，从创建时间开始计算，且读取或校验不会刷新到期时间 [1]。该规则适用于 Python 教学会话；现有 TypeScript token 没有 TTL，不能据此认为 TypeScript 登录接口也支持 30 分钟到期 [2][3]。</div></div><h3>本轮引用映射</h3><table class="citation-table"><thead><tr><th>编号</th><th>来源与版本</th><th>使用情况</th></tr></thead><tbody><tr><td>[1]</td><td><code>docs/session-rules.md</code> § 固定有效期<br><span class="hash">SHA-256：13317bf3f908b09dec677bc28a403e577efb47c3531d1e3fedec41c4b3b95781</span><blockquote>## 固定有效期
+
+登录会话有效期为 **30 分钟**，从创建时间开始计算。配置来源是 `app/config.py` 的 `SESSION_TTL_SECONDS = 30 * 60`，单位为秒。
+
+`create_session` 把创建时间和到期时间写入会话。读取或校验会话不会刷新到期时间，不采用滑动续期。</blockquote></td><td>模型已引用</td></tr><tr><td>[2]</td><td><code>docs/session-rules.md</code> § 与 TypeScript 服务的边界<br><span class="hash">SHA-256：13317bf3f908b09dec677bc28a403e577efb47c3531d1e3fedec41c4b3b95781</span><blockquote>## 与 TypeScript 服务的边界
+
+现有 `src/utils/token.ts` 的教学 token **没有 TTL**，Python 会话模块尚未接入 `POST /api/login` 或 `GET /api/profile`。不能据此声称现有 TypeScript 登录接口已支持 30 分钟到期。</blockquote></td><td>模型已引用</td></tr><tr><td>[3]</td><td><code>docs/faq.md</code> § 登录后多久失效？<br><span class="hash">SHA-256：13a981ef3a76fa2eb29a21a5f1467af0b0988935f3e3116a443c740dc7e4a12a</span><blockquote>## 登录后多久失效？
+
+Python 教学会话创建后 30 分钟失效，规则见 `docs/session-rules.md`，配置见 `app/config.py`。现有 TypeScript token 没有到期机制，这个结论不能直接用于 HTTP 示例。</blockquote></td><td>模型已引用</td></tr><tr><td>[4]</td><td><code>docs/faq.md</code> § 重启后会话还在吗？<br><span class="hash">SHA-256：13a981ef3a76fa2eb29a21a5f1467af0b0988935f3e3116a443c740dc7e4a12a</span></td><td>本轮候选</td></tr><tr><td>[5]</td><td><code>docs/testing.md</code> § Python 会话测试命令<br><span class="hash">SHA-256：66e7abad158c2bf6550ca6afde08cd04f5c235b1da8db85a8501865ed4e5e533</span></td><td>本轮候选</td></tr></tbody></table><div class="checks">引用编号合法 <span class="badge good">通过</span> 分钟数有对应证据 <span class="badge good">通过</span></div><p class="hash">自动核验范围：引用编号和逐句分钟数检查；不等同于全部自然语言结论正确</p><footer><strong>截图说明：</strong>这是实际执行回执生成的报告页面，非原始终端截图；没有模拟模型回答。<br>原始证据：<a href="rag-query.json">rag-query.json</a></footer></section><section id="rag-update" class="evidence-card"><header><div class="step">06 / 06</div><div><h2>混合 RAG · 有效期更新后的回答</h2><p>在作业资料副本中更新规则，同步重建两路索引，并用原问题重新查询。</p></div></header><dl class="facts"><dt>旧 Generation</dt><dd><code>db4d6570e37d4fee967e7758318a4a2a</code></dd><dt>新 Generation</dt><dd><code>7070ae550af14ab189cbb1bcf50dcfeb</code></dd><dt>查询实际使用代次</dt><dd><code>7070ae550af14ab189cbb1bcf50dcfeb</code></dd><dt>退出当前索引的旧节点</dt><dd><code>12</code></dd><dt>新索引路径</dt><dd><code>/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/rag-index/generations/7070ae550af14ab189cbb1bcf50dcfeb</code></dd></dl><div class="checks">查询使用新代次 <span class="badge good">通过</span> 两路旧节点排除 <span class="badge good">通过</span> 三路返回不含旧节点 <span class="badge good">通过</span></div><div class="answer"><div class="eyebrow">模型原始回答 · deepseek-flash · real_model=True</div><div class="answer-text">登录会话有效期为 20 分钟，从创建时间开始计算，且读取或校验不会刷新到期时间 [1]。该规则适用于 Python 教学会话；现有 TypeScript token 没有 TTL，不能据此认为 TypeScript 登录接口也支持 20 分钟到期 [2][3]。</div></div><h3>本轮引用映射</h3><table class="citation-table"><thead><tr><th>编号</th><th>来源与版本</th><th>使用情况</th></tr></thead><tbody><tr><td>[1]</td><td><code>docs/session-rules.md</code> § 固定有效期<br><span class="hash">SHA-256：c858dacb571fffd05cdb94b9bf7bf8df6dabd660b6b43375583175676b614e1e</span><blockquote>## 固定有效期
+
+登录会话有效期为 **20 分钟**，从创建时间开始计算。配置来源是 `app/config.py` 的 `SESSION_TTL_SECONDS = 20 * 60`，单位为秒。
+
+`create_session` 把创建时间和到期时间写入会话。读取或校验会话不会刷新到期时间，不采用滑动续期。</blockquote></td><td>模型已引用</td></tr><tr><td>[2]</td><td><code>docs/session-rules.md</code> § 与 TypeScript 服务的边界<br><span class="hash">SHA-256：c858dacb571fffd05cdb94b9bf7bf8df6dabd660b6b43375583175676b614e1e</span><blockquote>## 与 TypeScript 服务的边界
+
+现有 `src/utils/token.ts` 的教学 token **没有 TTL**，Python 会话模块尚未接入 `POST /api/login` 或 `GET /api/profile`。不能据此声称现有 TypeScript 登录接口已支持 20 分钟到期。</blockquote></td><td>模型已引用</td></tr><tr><td>[3]</td><td><code>docs/faq.md</code> § 登录后多久失效？<br><span class="hash">SHA-256：1cc324ef25d06fed37d018d13322baa7685440c2650d917e73bd3d436ee9db99</span><blockquote>## 登录后多久失效？
+
+Python 教学会话创建后 20 分钟失效，规则见 `docs/session-rules.md`，配置见 `app/config.py`。现有 TypeScript token 没有到期机制，这个结论不能直接用于 HTTP 示例。</blockquote></td><td>模型已引用</td></tr><tr><td>[4]</td><td><code>docs/faq.md</code> § 重启后会话还在吗？<br><span class="hash">SHA-256：1cc324ef25d06fed37d018d13322baa7685440c2650d917e73bd3d436ee9db99</span></td><td>本轮候选</td></tr><tr><td>[5]</td><td><code>docs/testing.md</code> § Python 会话测试命令<br><span class="hash">SHA-256：3e1710380e02a1793f1ef586a9afdb381f76b61ee8173a8649104e5546d3be51</span></td><td>本轮候选</td></tr></tbody></table><div class="checks">引用编号合法 <span class="badge good">通过</span> 分钟数有对应证据 <span class="badge good">通过</span></div><p class="hash">旧代次文件可以保留用于审计；当前查询只通过 active 指针读取新代次。</p><footer><strong>截图说明：</strong>这是实际执行回执生成的报告页面，非原始终端截图；没有模拟模型回答。<br>原始证据：<a href="rag-update-build.json">rag-update-build.json</a> · <a href="rag-update-query.json">rag-update-query.json</a> · <a href="summary.json">summary.json</a></footer></section><details class="raw"><summary>查看第四会话：精确删除与原生校验</summary><p>第四个独立会话删除临时 testing/delete-demo.md，并更新目录和日志；前三张截图保留写入、读取、更新证据。</p><div class="checks">临时概念已删除 <span class="badge good">通过</span> 会话测试概念保持完整 <span class="badge good">通过</span></div><p>原包校验只证明格式；删除范围和保留内容由独立检查核对。</p><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;bundlePath&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z/memory-project/okf&quot;,
+  &quot;filesChecked&quot;: 3,
+  &quot;conceptFiles&quot;: 1,
+  &quot;strict&quot;: false,
+  &quot;errors&quot;: [],
+  &quot;warnings&quot;: [],
+  &quot;exitHint&quot;: 0
+}</pre><p><a href="memory-delete.jsonl">删除原始会话</a> · <a href="memory-validate-delete.json">删除后原生校验</a></p></details><details class="raw"><summary>查看总体验收回执</summary><pre class="json">{
+  &quot;passed&quot;: true,
+  &quot;real_model_required&quot;: true,
+  &quot;memory_backend&quot;: &quot;pi-okf@0.4.0&quot;,
+  &quot;checks&quot;: {
+    &quot;pi_search_dependency_ready&quot;: true,
+    &quot;unit_tests_passed&quot;: true,
+    &quot;memory_backend_pi_okf&quot;: true,
+    &quot;memory_native_init_workflow&quot;: true,
+    &quot;memory_persisted&quot;: true,
+    &quot;memory_format_valid_before&quot;: true,
+    &quot;memory_fresh_session&quot;: true,
+    &quot;memory_read_from_markdown&quot;: true,
+    &quot;memory_project_search&quot;: true,
+    &quot;memory_read_verified_current_sources&quot;: true,
+    &quot;memory_search_succeeded&quot;: true,
+    &quot;memory_lookup_read_only&quot;: true,
+    &quot;memory_detects_stale_sources&quot;: true,
+    &quot;memory_native_update_workflow&quot;: true,
+    &quot;memory_updated_same_record&quot;: true,
+    &quot;memory_new_command_passed&quot;: true,
+    &quot;memory_format_valid_after&quot;: true,
+    &quot;memory_three_real_sessions&quot;: true,
+    &quot;memory_delete_fixture_exists&quot;: true,
+    &quot;memory_four_real_sessions&quot;: true,
+    &quot;memory_upstream_skill_expanded&quot;: true,
+    &quot;memory_deleted_not_readable&quot;: true,
+    &quot;memory_delete_preserves_other_concepts&quot;: true,
+    &quot;memory_project_isolation&quot;: true,
+    &quot;rag_rejects_stale_sources&quot;: true,
+    &quot;real_embedding_and_index&quot;: true,
+    &quot;three_way_top5&quot;: true,
+    &quot;answer_30_with_citation&quot;: true,
+    &quot;answer_20_with_new_citation&quot;: true,
+    &quot;same_nodes_both_indexes&quot;: true,
+    &quot;old_chunks_excluded&quot;: true,
+    &quot;no_old_ttl_in_active_corpus&quot;: true,
+    &quot;new_citations_match_current_sources&quot;: true,
+    &quot;original_demo_preserved&quot;: true,
+    &quot;six_screenshots&quot;: true
+  },
+  &quot;output&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z&quot;,
+  &quot;tool_runtime&quot;: {
+    &quot;rg_path&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/.runtime/pi-tools/bin/rg&quot;,
+    &quot;bin_dir&quot;: &quot;/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/.runtime/pi-tools/bin&quot;,
+    &quot;version&quot;: &quot;ripgrep 15.2.0 (rev e89fff89ac)&quot;,
+    &quot;sha256&quot;: &quot;5a933cb69f193f074413c8ed49d7de3099d22be3cc145040d237fee7828bb1e0&quot;,
+    &quot;source&quot;: &quot;cache&quot;
+  },
+  &quot;unit_tests&quot;: &quot;....................                                                     [100%]\n20 passed in 4.19s&quot;,
+  &quot;sessions&quot;: [
+    &quot;01a18771-a448-70a1-97a6-3663615d109c&quot;,
+    &quot;01a18772-07ae-7f98-b1f2-46729174b7a3&quot;,
+    &quot;01a18772-2e6a-74f6-a003-c03da5b2fc14&quot;,
+    &quot;01a18772-81e7-7f53-9b5c-af35de32f856&quot;
+  ],
+  &quot;ttl_changed_files&quot;: [
+    &quot;README.md&quot;,
+    &quot;docs/faq.md&quot;,
+    &quot;docs/session-rules.md&quot;,
+    &quot;docs/testing.md&quot;,
+    &quot;app/config.py&quot;,
+    &quot;tests/test_session.py&quot;
+  ],
+  &quot;rag&quot;: {
+    &quot;node_count&quot;: 17,
+    &quot;embedding&quot;: {
+      &quot;provider&quot;: &quot;fastembed-onnx&quot;,
+      &quot;model&quot;: &quot;BAAI/bge-small-zh-v1.5&quot;,
+      &quot;real_embedding&quot;: true,
+      &quot;implementation&quot;: &quot;fastembed-0.9.1-passage-query&quot;,
+      &quot;model_files_sha256&quot;: &quot;a003ee8a6ac75d428aac9a5803702f13d8ae04923438df3feedb121d568cb33d&quot;
+    },
+    &quot;dimension&quot;: 512,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;before_generation&quot;: &quot;db4d6570e37d4fee967e7758318a4a2a&quot;,
+    &quot;after_generation&quot;: &quot;7070ae550af14ab189cbb1bcf50dcfeb&quot;,
+    &quot;removed_node_count&quot;: 12
+  },
+  &quot;completed_at&quot;: &quot;2026-10-29T11:37:00.049431+00:00&quot;
+}</pre></details></main></body></html>

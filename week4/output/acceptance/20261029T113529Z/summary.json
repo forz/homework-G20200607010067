@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "real_model_required": true,
+  "memory_backend": "pi-okf@0.4.0",
+  "checks": {
+    "pi_search_dependency_ready": true,
+    "unit_tests_passed": true,
+    "memory_backend_pi_okf": true,
+    "memory_native_init_workflow": true,
+    "memory_persisted": true,
+    "memory_format_valid_before": true,
+    "memory_fresh_session": true,
+    "memory_read_from_markdown": true,
+    "memory_project_search": true,
+    "memory_read_verified_current_sources": true,
+    "memory_search_succeeded": true,
+    "memory_lookup_read_only": true,
+    "memory_detects_stale_sources": true,
+    "memory_native_update_workflow": true,
+    "memory_updated_same_record": true,
+    "memory_new_command_passed": true,
+    "memory_format_valid_after": true,
+    "memory_three_real_sessions": true,
+    "memory_delete_fixture_exists": true,
+    "memory_four_real_sessions": true,
+    "memory_upstream_skill_expanded": true,
+    "memory_deleted_not_readable": true,
+    "memory_delete_preserves_other_concepts": true,
+    "memory_project_isolation": true,
+    "rag_rejects_stale_sources": true,
+    "real_embedding_and_index": true,
+    "three_way_top5": true,
+    "answer_30_with_citation": true,
+    "answer_20_with_new_citation": true,
+    "same_nodes_both_indexes": true,
+    "old_chunks_excluded": true,
+    "no_old_ttl_in_active_corpus": true,
+    "new_citations_match_current_sources": true,
+    "original_demo_preserved": true,
+    "six_screenshots": true
+  },
+  "output": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/output/acceptance/20261029T113529Z",
+  "tool_runtime": {
+    "rg_path": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/.runtime/pi-tools/bin/rg",
+    "bin_dir": "/Users/bytedance/code/go/src/github.com/homework-G20200607010067/week4/.runtime/pi-tools/bin",
+    "version": "ripgrep 15.2.0 (rev e89fff89ac)",
+    "sha256": "5a933cb69f193f074413c8ed49d7de3099d22be3cc145040d237fee7828bb1e0",
+    "source": "cache"
+  },
+  "unit_tests": "....................                                                     [100%]\n20 passed in 4.19s",
+  "sessions": [
+    "01a18771-a448-70a1-97a6-3663615d109c",
+    "01a18772-07ae-7f98-b1f2-46729174b7a3",
+    "01a18772-2e6a-74f6-a003-c03da5b2fc14",
+    "01a18772-81e7-7f53-9b5c-af35de32f856"
+  ],
+  "ttl_changed_files": [
+    "README.md",
+    "docs/faq.md",
+    "docs/session-rules.md",
+    "docs/testing.md",
+    "app/config.py",
+    "tests/test_session.py"
+  ],
+  "rag": {
+    "node_count": 17,
+    "embedding": {
+      "provider": "fastembed-onnx",
+      "model": "BAAI/bge-small-zh-v1.5",
+      "real_embedding": true,
+      "implementation": "fastembed-0.9.1-passage-query",
+      "model_files_sha256": "a003ee8a6ac75d428aac9a5803702f13d8ae04923438df3feedb121d568cb33d"
+    },
+    "dimension": 512,
+    "model": "deepseek-flash",
+    "before_generation": "db4d6570e37d4fee967e7758318a4a2a",
+    "after_generation": "7070ae550af14ab189cbb1bcf50dcfeb",
+    "removed_node_count": 12
+  },
+  "completed_at": "2026-10-29T11:37:00.049431+00:00"
+}

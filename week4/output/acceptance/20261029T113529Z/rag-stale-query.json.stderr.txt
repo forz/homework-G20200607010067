@@ -1,0 +1,1 @@
+{"ok": false, "error": "Source files changed; rebuild both indexes before querying"}
