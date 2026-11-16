@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { withBrowser } from './browser-utils.mjs';
+import { parseTrace, traceStats } from '../public/trace.js';
+
+const demoText = await readFile(new URL('../examples/demo.json', import.meta.url), 'utf8');
+await withBrowser(async ({ browser, url }) => {
+  const errors = [];
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1080 }, timezoneId: 'Asia/Shanghai' });
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(url);
+  await page.locator('.call-row').first().waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+  assert.equal(await page.locator('#trace-title').innerText(), '修复登录接口的异常响应');
+  const stats = await page.locator('.stat-value').allTextContents();
+  assert.deepEqual(stats, ['48.60秒', '3轮', '18次', '1次']);
+  assert.equal(await page.locator('.call-row').count(), 21);
+  assert.equal(await page.locator('.overview-bar').count(), 21);
+  await page.locator('#call-r1-bash-fail').click();
+  assert.match(await page.locator('#inspector').innerText(), /1.50 秒/);
+  assert.match(await page.locator('.error-box').innerText(), /退出码 1/);
+  await page.getByRole('tab', { name: '完整内容', exact: true }).click();
+  assert.match(await page.locator('#inspector').innerText(), /npm test -- login/);
+  await page.getByRole('tab', { name: '原始数据', exact: true }).click();
+  assert.equal(JSON.parse(await page.locator('.detail-pre').innerText()).id, 'r1-bash-fail');
+  await page.getByRole('tab', { name: '概览', exact: true }).click();
+  await page.locator('.parent-link').click();
+  assert.equal(await page.locator('.call-row.selected').getAttribute('data-id'), 'r1-model-2');
+  await page.locator('[data-type="tool"]').click();
+  assert.equal(await page.locator('.call-row').count(), 8);
+  await page.locator('#status-filter').selectOption('error');
+  assert.equal(await page.locator('.call-row').count(), 1);
+  assert.deepEqual(await page.locator('.stat-value').allTextContents(), stats);
+  await page.locator('#round-filter').selectOption('2');
+  assert.equal(await page.locator('.call-row').count(), 0);
+  await page.getByRole('button', { name: '清除筛选', exact: true }).click();
+  await page.locator('#search').fill('TypeError');
+  assert.equal(await page.locator('.call-row').count(), 1);
+  await page.locator('#search').fill('no-such-call');
+  assert.equal(await page.locator('.call-row').count(), 0);
+  await page.getByRole('button', { name: '清除筛选', exact: true }).click();
+  await page.locator('[data-view="rounds"]').click();
+  assert.equal(await page.locator('.round-header').count(), 3);
+  await page.locator('[data-view="list"]').click();
+  assert.equal(await page.locator('.list-duration').count(), 21);
+  assert.equal(await page.locator('.list-duration').first().innerText(), '0 毫秒');
+  await page.locator('[data-type="model"]').click();
+  await page.locator('.overview-bar[data-id="r3-write"]').click();
+  assert.equal(await page.locator('.call-row').count(), 21);
+  assert.equal(await page.locator('.call-row.selected').getAttribute('data-id'), 'r3-write');
+  // Invalid imports must preserve the user's current complete trace.
+  await page.locator('#file-input').setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{"version":1}') });
+  await page.locator('#notification.error').waitFor();
+  assert.equal(await page.locator('#trace-title').innerText(), '修复登录接口的异常响应');
+  const imported = JSON.parse(demoText); imported.title = '<img src=x onerror="window.xss=true"> 中文导入';
+  await page.locator('#file-input').setInputFiles({ name: 'trace.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(imported)) });
+  await page.waitForFunction(title => document.querySelector('#trace-title').textContent === title, imported.title);
+  assert.equal(await page.locator('#trace-title img').count(), 0);
+  assert.equal(await page.evaluate(() => Boolean(window.xss)), false);
+  const downloadPromise = page.waitForEvent('download'); await page.locator('#export-button').click();
+  const downloaded = await downloadPromise;
+  const exported = parseTrace(await readFile(await downloaded.path(), 'utf8'));
+  assert.equal(exported.title, imported.title);
+  assert.equal(traceStats(exported).calls, 18);
+  // Real Pi fixture is reachable through the actual session selector.
+  await page.getByRole('button', { name: 'Pi 读取项目并说明启动方式', exact: false }).first().click();
+  await page.waitForFunction(() => document.querySelector('#trace-title').textContent === 'Pi 读取项目并说明启动方式');
+  assert.match(await page.locator('#source-badge').innerText(), /Pi 真实采集/);
+  assert.equal(await page.locator('.call-row').count(), 6);
+  const realEvents = await readFile(new URL('../examples/real-pi.events.jsonl', import.meta.url));
+  await page.locator('#file-input').setInputFiles({ name: 'real-pi.events.jsonl', mimeType: 'application/x-ndjson', buffer: realEvents });
+  await page.waitForFunction(() => document.querySelector('#notification').textContent.includes('已导入：real-pi.events.jsonl'));
+  assert.deepEqual(await page.locator('.stat-value').allTextContents(), ['4.37秒', '2轮', '4次', '0次']);
+  const firstCall = page.locator('.call-row').first(); await firstCall.focus(); await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.call-row.selected').evaluate(element => element === document.activeElement), true);
+  await page.locator('[data-view="waterfall"]').focus(); await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('[data-view="rounds"]').getAttribute('aria-selected'), 'true');
+  // Narrow layouts keep the list and inspector within the viewport.
+  for (const width of [390, 768, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `horizontal overflow at ${width}px`);
+    await page.locator('.call-row').last().click();
+    assert.match(await page.locator('#inspector').innerText(), /持续时长/);
+  }
+  assert.deepEqual(errors, []);
+  console.log('浏览器验收通过：统计、21 条时间记录、详情、父调用、组合筛选、视图切换、空态、导入保护、文本安全、导出、真实 Pi 样例及三档响应式布局。');
+});

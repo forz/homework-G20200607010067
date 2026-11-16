@@ -1,0 +1,17 @@
+{
+  "name": "pi-conversation-trace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "作业五：Pi Agent 对话轨迹可视化",
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/verify-browser.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "capture": "node scripts/capture.mjs",
+    "demo:generate": "node scripts/generate-demo.mjs"
+  },
+  "devDependencies": { "playwright": "1.58.2" }
+}

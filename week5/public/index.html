@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pi Agent 对话轨迹工作台：查看对话时长、轮次与每次模型和工具调用。">
+  <title>Pi · 对话轨迹工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%234f62e8'/%3E%3Ctext x='9' y='29' fill='white' font-size='30'%3Eπ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳转至轨迹</a>
+  <aside class="sidebar" aria-label="工作区导航">
+    <a class="brand" href="/"><span class="brand-mark">π</span><span>Pi <b>工作台</b><small>AGENT OBSERVABILITY</small></span></a>
+    <div class="workspace-label">工作空间 <span>本地</span></div>
+    <div class="nav-item active"><span aria-hidden="true">◈</span> 对话轨迹 <span class="nav-count" id="session-count">1</span></div>
+    <div class="session-heading">对话记录 <button id="refresh" class="icon-button" aria-label="刷新对话记录" title="刷新对话记录">↻</button></div>
+    <div id="sessions" class="sessions" aria-label="选择对话"></div>
+    <div class="sidebar-note"><span class="pulse"></span> 数据在本地处理<p>从一次输入，到每一次执行。<br>让 Agent 的工作过程清晰可见。</p></div>
+    <div class="sidebar-footer"><span class="avatar">P</span><span>Pi Agent<small>对话轨迹可视化 · 作业五</small></span></div>
+  </aside>
+  <main id="workspace">
+    <header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong>对话轨迹</strong></div><div class="header-actions"><button id="import-button" class="button">↥ 导入轨迹</button><button id="export-button" class="button" disabled>↧ 导出 JSON</button><input type="file" id="file-input" accept=".json,.jsonl,application/json" hidden></div></header>
+    <div class="page">
+      <div class="page-heading"><div><div class="eyebrow">CONVERSATION TRACE <span>会话分析</span></div><h1 id="trace-title">正在加载对话…</h1><div id="trace-meta" class="trace-meta"></div></div><span id="source-badge" class="source-badge">本地工作区</span></div>
+      <section id="stats" class="stats" aria-label="完整对话统计"></section>
+      <section class="overview card" aria-labelledby="overview-title"><div class="section-title"><h2 id="overview-title">执行概览</h2><div class="legend"><span><i class="input-dot"></i>用户输入</span><span><i class="model-dot"></i>模型调用</span><span><i class="tool-dot"></i>工具调用</span><span><i class="error-dot"></i>调用失败</span></div></div><div id="overview" class="overview-chart"></div><div class="overview-footer"><span>点击时间条，定位对应调用</span><span id="time-range"></span></div></section>
+      <section class="trace-card card" aria-label="对话调用轨迹">
+        <div class="toolbar"><div class="view-tabs" role="tablist" aria-label="轨迹展示方式"><button role="tab" aria-selected="true" data-view="waterfall">◷ 时间瀑布</button><button role="tab" aria-selected="false" data-view="rounds">☷ 按轮次</button><button role="tab" aria-selected="false" data-view="list">≡ 调用列表</button></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索名称、内容或错误…" aria-label="搜索调用"></label></div>
+        <div class="filters"><div class="type-filters" aria-label="调用类型"><button class="active" data-type="all" aria-pressed="true">全部</button><button data-type="input" aria-pressed="false">用户输入</button><button data-type="model" aria-pressed="false">模型</button><button data-type="tool" aria-pressed="false">工具</button></div><div class="select-filters"><label><span class="sr-only">筛选轮次</span><select id="round-filter"><option value="all">所有轮次</option></select></label><label><span class="sr-only">筛选状态</span><select id="status-filter"><option value="all">所有状态</option><option value="success">已完成</option><option value="error">失败</option><option value="cancelled">已中断</option></select></label><span id="result-count" class="muted"></span></div></div>
+        <div class="trace-layout"><div class="calls-pane"><div class="list-heading"><span>调用与内容摘要</span><span id="axis-heading">相对对话开始时间</span></div><div id="axis" class="axis-row"></div><div id="calls" class="calls" aria-label="调用列表"></div></div><aside id="inspector" class="inspector" aria-label="调用详情"></aside></div>
+        <footer class="trace-footer"><span><i class="pulse"></i> 采集边界内的完整对话 · 时间显示为浏览器本地时区</span><span>Pi Trace / v1</span></footer>
+      </section>
+      <p class="page-note" id="data-note"></p>
+    </div>
+  </main>
+  <div id="notification" class="notification" role="status" hidden></div>
+</body>
+</html>

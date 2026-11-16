@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "software-delivery": {
+      "source": "teknolista/skills",
+      "commit": "48325e513684c95b1accd1f92ff0bd804e20fda3",
+      "sourceType": "github",
+      "skillPath": "software-delivery/SKILL.md",
+      "computedHash": "fa4b4da18109e699c776e54cd7a8cc89d1f628c3aab7d35442879b88a14df858"
+    }
+  }
+}
