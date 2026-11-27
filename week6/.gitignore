@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+*.key
+*.pem
+auth.json
+node_modules/
+npm-debug.log*
+.DS_Store

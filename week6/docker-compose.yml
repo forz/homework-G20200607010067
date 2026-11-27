@@ -1,0 +1,89 @@
+services:
+  gateway:
+    image: ghcr.io/berriai/litellm:v1.110.4@sha256:b24ca460c3793d8122b530a6fc569f73b9017e049b21681c13571a9501d11d4e
+    command: ["--config", "/etc/litellm/config.yml", "--host", "0.0.0.0", "--port", "4000"]
+    environment:
+      UPSTREAM_API_KEY: ${UPSTREAM_API_KEY:?Fill UPSTREAM_API_KEY in .env}
+      UPSTREAM_API_BASE: ${UPSTREAM_API_BASE:-https://api.deepseek.com}
+      UPSTREAM_MODEL: openai/${UPSTREAM_MODEL:-deepseek-flash}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Fill LITELLM_MASTER_KEY in .env}
+    volumes:
+      - ./config/litellm.yml:/etc/litellm/config.yml:ro
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-4000}:4000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:4000/health/liveliness', timeout=2).status == 200"]
+      interval: 5s
+      timeout: 3s
+      start_period: 30s
+      retries: 12
+
+  agent:
+    build: .
+    environment:
+      GATEWAY_BASE_URL: http://gateway:4000
+      GATEWAY_API_KEY: ${LITELLM_MASTER_KEY:?Fill LITELLM_MASTER_KEY in .env}
+      AGENT_RUN_TIMEOUT_MS: ${AGENT_RUN_TIMEOUT_MS:-90000}
+    ports:
+      - "127.0.0.1:${AGENT_PORT:-8080}:8080"
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      start_period: 10s
+      retries: 12
+
+  prometheus:
+    image: prom/prometheus:v3.5.3
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    secrets:
+      - source: gateway_token
+        uid: "65534"
+        gid: "65534"
+        mode: 0400
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    depends_on:
+      agent:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/healthy"]
+      interval: 5s
+      timeout: 3s
+      start_period: 15s
+      retries: 12
+
+  grafana:
+    image: grafana/grafana:12.4.5
+    environment:
+      GF_SERVER_HTTP_ADDR: 0.0.0.0
+      GF_SERVER_HTTP_PORT: "8765"
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Fill GRAFANA_ADMIN_PASSWORD in .env}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./config/grafana/dashboards:/etc/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-8765}:8765"
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8765/api/health"]
+      interval: 5s
+      timeout: 3s
+      start_period: 30s
+      retries: 12
+
+secrets:
+  gateway_token:
+    environment: LITELLM_MASTER_KEY
+
+volumes:
+  prometheus-data:
+  grafana-data:

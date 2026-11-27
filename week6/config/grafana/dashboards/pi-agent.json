@@ -1,0 +1,56 @@
+{
+  "uid": "week6-pi-agent",
+  "title": "PI Agent 运行监控",
+  "schemaVersion": 41,
+  "tags": ["pi-agent", "litellm"],
+  "editable": false,
+  "timezone": "browser",
+  "time": { "from": "now-15m", "to": "now" },
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "网关请求数",
+      "description": "本次 LiteLLM 进程启动以来收到的模型请求数。",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "pi-prometheus" },
+      "targets": [{ "refId": "A", "expr": "sum(last_over_time(litellm_proxy_total_requests_metric_total{job=\"gateway\",requested_model=\"deepseek-flash\"}[30s]))", "range": true }],
+      "fieldConfig": { "defaults": { "decimals": 0, "color": { "mode": "fixed", "fixedColor": "blue" } }, "overrides": [] },
+      "options": { "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 2,
+      "title": "网关 Token 用量",
+      "description": "LiteLLM 累计收到的上游输入和输出 Token 数。",
+      "type": "stat",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "pi-prometheus" },
+      "targets": [{ "refId": "A", "expr": "sum(last_over_time(litellm_total_tokens_metric_total{job=\"gateway\"}[30s]))", "range": true }],
+      "fieldConfig": { "defaults": { "decimals": 0, "color": { "mode": "fixed", "fixedColor": "purple" } }, "overrides": [] },
+      "options": { "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 3,
+      "title": "Agent 运行数",
+      "description": "本次 Agent 进程启动以来进入终态的运行数，包含成功和失败。",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 7, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "pi-prometheus" },
+      "targets": [{ "refId": "A", "expr": "sum(last_over_time(agent_runs_total{job=\"agent\"}[30s]))", "range": true }],
+      "fieldConfig": { "defaults": { "decimals": 0, "color": { "mode": "fixed", "fixedColor": "green" } }, "overrides": [] },
+      "options": { "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 4,
+      "title": "Agent 平均运行耗时",
+      "description": "用运行耗时直方图的累计耗时除以运行数。",
+      "type": "stat",
+      "gridPos": { "x": 12, "y": 7, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "pi-prometheus" },
+      "targets": [{ "refId": "A", "expr": "sum(last_over_time(agent_run_duration_ms_sum{job=\"agent\"}[30s])) / sum(last_over_time(agent_run_duration_ms_count{job=\"agent\"}[30s]))", "range": true }],
+      "fieldConfig": { "defaults": { "unit": "ms", "decimals": 1, "color": { "mode": "fixed", "fixedColor": "orange" } }, "overrides": [] },
+      "options": { "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    }
+  ]
+}
